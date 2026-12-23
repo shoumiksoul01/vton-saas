@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import HeroRunway from './HeroRunway'
+import HowItWorks from './HowItWorks'
 
 export default function Home() {
   return (
@@ -15,23 +16,7 @@ export default function Home() {
 
       <HeroRunway />
 
-      {/* How It Works */}
-      <section className="px-8 py-20 max-w-5xl mx-auto">
-        <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">How It Works</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            { step: '1', title: 'Sign Up & Get API Key', desc: 'Create your free account and get a unique API key instantly.' },
-            { step: '2', title: 'Embed One Line of Code', desc: 'Paste a single script tag into your website. No coding skills needed.' },
-            { step: '3', title: 'Customers Try On Clothes', desc: 'Your customers upload their photo and see themselves wearing your products.' },
-          ].map((item) => (
-            <div key={item.step} className="flex flex-col items-center text-center p-6 rounded-2xl border border-gray-100 shadow-sm">
-              <div className="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center text-xl font-bold mb-4">{item.step}</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.title}</h3>
-              <p className="text-gray-500">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <HowItWorks />
 
       {/* Pricing */}
       <section className="px-8 py-20 bg-gray-50">
