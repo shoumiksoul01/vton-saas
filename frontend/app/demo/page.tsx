@@ -6,13 +6,13 @@ import { demoTryOn } from '@/lib/api'
 import GarmentRunway, { type Garment } from './GarmentRunway'
 
 const garments: Garment[] = [
-  { id: 'g1', name: 'Classic White Shirt', image: '/garments/white-shirt.jpg', cutout: '/garments/cutouts/white-shirt.webp', description: 'a white formal cotton shirt', word: 'white', color: '#dfe3e8' },
-  { id: 'g2', name: 'Navy Blue Polo', image: '/garments/brand-polo.jpg', cutout: '/garments/cutouts/brand-polo.webp', description: 'a navy blue polo t-shirt', word: 'polo', color: '#d3d9ea' },
-  { id: 'g3', name: 'Striped Oxford', image: '/garments/striped-oxford.jpg', cutout: '/garments/cutouts/striped-oxford.webp', description: 'a blue and white striped oxford shirt', word: 'oxford', color: '#d5e6f3' },
-  { id: 'g4', name: 'Black Crew Neck Tee', image: '/garments/black-tee.jpg', cutout: '/garments/cutouts/black-tee.webp', description: 'a plain black crew neck t-shirt', word: 'tee', color: '#e4e1dc' },
-  { id: 'g5', name: 'Pink Stripe Shirt', image: '/garments/pink-stripe-shirt.jpg', cutout: '/garments/cutouts/pink-stripe-shirt.webp', description: 'a pink and white striped shirt', word: 'stripe', color: '#f1dcdd' },
-  { id: 'g6', name: 'Striped Blue Shirt', image: '/garments/striped-blue-shirt.webp', cutout: '/garments/cutouts/striped-blue-shirt.webp', description: 'a royal blue shirt with white stripes', word: 'blue', color: '#d0dbf2' },
-  { id: 'g7', name: 'Lapel Shirt', image: '/garments/lapel-shirt.jpg', cutout: '/garments/cutouts/lapel-shirt.webp', description: 'a teal blue pinstriped button-down shirt', word: 'lapel', color: '#d4e4e6' },
+  { id: 'g1', name: 'Classic White Shirt', image: '/garments/white-shirt.jpg', cutout: '/garments/cutouts/white-shirt.webp', description: 'a white formal cotton shirt', word: 'white', color: '#f5e1ce' },
+  { id: 'g2', name: 'Navy Blue Polo', image: '/garments/navy-polo.jpg', cutout: '/garments/cutouts/navy-polo.webp', description: 'a navy blue polo t-shirt', word: 'polo', color: '#f5e1ce' },
+  { id: 'g3', name: 'Striped Oxford', image: '/garments/striped-oxford.jpg', cutout: '/garments/cutouts/striped-oxford.webp', description: 'a blue and white striped oxford shirt', word: 'oxford', color: '#f5e1ce' },
+  { id: 'g4', name: 'Black Crew Neck Tee', image: '/garments/black-tee.jpg', cutout: '/garments/cutouts/black-tee.webp', description: 'a plain black crew neck t-shirt', word: 'tee', color: '#f5e1ce' },
+  { id: 'g5', name: 'Pink Stripe Shirt', image: '/garments/pink-stripe-shirt.jpg', cutout: '/garments/cutouts/pink-stripe-shirt.webp', description: 'a pink and white striped shirt', word: 'stripe', color: '#f5e1ce' },
+  { id: 'g6', name: 'Striped Blue Shirt', image: '/garments/striped-blue-shirt.webp', cutout: '/garments/cutouts/striped-blue-shirt.webp', description: 'a royal blue shirt with white stripes', word: 'blue', color: '#f5e1ce' },
+  { id: 'g7', name: 'Lapel Shirt', image: '/garments/lapel-shirt.jpg', cutout: '/garments/cutouts/lapel-shirt.webp', description: 'a teal blue pinstriped button-down shirt', word: 'lapel', color: '#f5e1ce' },
 ]
 
 function fileToBase64(file: File): Promise<string> {
@@ -123,7 +123,7 @@ export default function DemoPage() {
           }}
         />
 
-        <section aria-label="Your try-on" className="rounded-3xl bg-white/70 p-5 sm:p-6">
+        <section aria-label="Your try-on" className="rounded-3xl bg-cream/70 p-5 sm:p-6">
           <h2 className="text-2xl font-semibold tracking-tight">{resultImage ? 'Here’s your look' : 'See it on you'}</h2>
           <p className="mt-1 mb-4 text-sm text-gray-600">
             Use a front-facing, well-lit photo showing your upper body. It is sent to a third-party AI model to make the preview.
@@ -138,7 +138,7 @@ export default function DemoPage() {
                 e.preventDefault()
                 choosePhoto(e.dataTransfer.files[0])
               }}
-              className="flex h-72 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-400/60 bg-white/60 p-3 text-center focus-within:border-brand-900"
+              className="flex h-72 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-400/60 bg-cream/60 p-3 text-center focus-within:border-brand-900"
             >
               <input type="file" accept="image/*" disabled={loading} onChange={(e) => choosePhoto(e.target.files?.[0])} className="sr-only" />
               {personPreview ? (
@@ -152,7 +152,7 @@ export default function DemoPage() {
           <button
             onClick={resultImage ? handleDownload : handleTryOn}
             disabled={loading || !personFile}
-            className="mt-4 w-full rounded-full bg-brand-900 py-3.5 font-medium text-white disabled:opacity-40"
+            className="mt-4 w-full rounded-full bg-brand-900 py-3.5 font-medium text-cream disabled:opacity-40"
           >
             {loading ? `Creating your look… ${seconds}s` : resultImage ? 'Download' : 'Try it on'}
           </button>

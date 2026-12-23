@@ -7,13 +7,13 @@ import Footer from './Footer'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-cream">
       {/* Navbar */}
       <nav className="flex items-center justify-between px-8 py-4 border-b">
         <span className="text-xl font-bold text-brand-600">TryOn.ai</span>
         <div className="flex items-center gap-4">
           <Link href="/auth/login" className="text-gray-600 hover:text-brand-600">Login</Link>
-          <Link href="/auth/signup" className="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700">Get Started Free</Link>
+          <Link href="/auth/signup" className="bg-brand-600 text-cream px-4 py-2 rounded-lg hover:bg-brand-700">Get Started Free</Link>
         </div>
       </nav>
 
@@ -25,12 +25,12 @@ export default function Home() {
 
       <Pricing />
 
-      <section className="bg-brand-600 px-6 py-16 text-center text-white">
+      <section className="bg-red px-6 py-16 text-center text-cream">
         <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">Add try-on to your shop</h2>
-        <p className="mx-auto mt-4 max-w-md text-brand-100">Start free with 50 try-ons per month.</p>
+        <p className="mx-auto mt-4 max-w-md text-lg font-semibold text-cream">Start free with 50 try-ons per month.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/auth/signup" className="rounded-full bg-tan px-6 py-3 font-semibold text-brand-900">Get started free</Link>
-          <Link href="/demo" className="rounded-full border border-white px-6 py-3 font-semibold">Try the live demo</Link>
+          <Link href="/auth/signup" className="rounded-full bg-plum px-6 py-3 font-semibold text-cream">Get started free</Link>
+          <Link href="/demo" className="rounded-full border border-cream px-6 py-3 font-semibold">Try the live demo</Link>
         </div>
       </section>
 

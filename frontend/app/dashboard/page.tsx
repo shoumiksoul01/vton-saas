@@ -42,7 +42,7 @@ export default function Dashboard() {
 
   return (
     <main className="min-h-screen bg-gray-50">
-      <nav className="bg-white border-b px-6 py-4 flex justify-between items-center">
+      <nav className="bg-cream border-b px-6 py-4 flex justify-between items-center">
         <Link href="/" className="text-xl font-bold text-brand-600">TryOn.ai</Link>
         <div className="flex items-center gap-4">
           <span className="text-sm text-gray-800 font-medium">{email}</span>
@@ -59,7 +59,7 @@ export default function Dashboard() {
         <h1 className="text-2xl font-bold text-brand-900 mb-1">Dashboard</h1>
         <p className="text-gray-600 text-sm mb-8">Manage your TryOn.ai integration</p>
 
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 mb-6">
+        <div className="bg-cream rounded-2xl border border-gray-200 p-6 mb-6">
           <h2 className="text-base font-semibold text-brand-900 mb-1">Your API Key</h2>
           <p className="text-xs text-gray-500 mb-3">Keep this private. Use it in your embed code below.</p>
           <div className="flex gap-2">
@@ -71,26 +71,26 @@ export default function Dashboard() {
             />
             <button
               onClick={handleCopy}
-              className="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700"
+              className="px-4 py-2 bg-brand-600 text-cream rounded-lg text-sm font-medium hover:bg-brand-700"
             >
               {copied ? 'Copied!' : 'Copy'}
             </button>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 mb-6">
+        <div className="bg-cream rounded-2xl border border-gray-200 p-6 mb-6">
           <h2 className="text-base font-semibold text-brand-900 mb-1">Embed Code</h2>
           <p className="text-xs text-gray-500 mb-3">
             1. Paste this script once, just before the closing body tag of your product pages.
           </p>
-          <div className="bg-brand-900 rounded-lg p-4 text-green-400 text-xs font-mono overflow-x-auto whitespace-pre">{embedCode}</div>
+          <div className="bg-brand-900 rounded-lg p-4 text-peach text-xs font-mono overflow-x-auto whitespace-pre">{embedCode}</div>
           <p className="text-xs text-gray-500 mt-4 mb-3">
             2. Add this button next to each product, with that product&apos;s own image address.
           </p>
-          <div className="bg-brand-900 rounded-lg p-4 text-green-400 text-xs font-mono overflow-x-auto whitespace-pre">{buttonCode}</div>
+          <div className="bg-brand-900 rounded-lg p-4 text-peach text-xs font-mono overflow-x-auto whitespace-pre">{buttonCode}</div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-gray-200 p-6">
+        <div className="bg-cream rounded-2xl border border-gray-200 p-6">
           <h2 className="text-base font-semibold text-brand-900 mb-1">Plan</h2>
           <div className="flex items-center justify-between">
             <div>

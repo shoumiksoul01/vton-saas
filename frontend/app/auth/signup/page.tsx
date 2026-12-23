@@ -31,8 +31,8 @@ export default function SignUp() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-brand-50 to-white flex items-center justify-center px-4">
-      <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md">
+    <main className="min-h-screen bg-gradient-to-b from-brand-50 to-cream flex items-center justify-center px-4">
+      <div className="bg-cream rounded-2xl shadow-lg p-8 w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/" className="text-2xl font-bold text-brand-600">TryOn.ai</Link>
           <p className="text-gray-500 mt-2">Create your free account</p>
@@ -46,7 +46,7 @@ export default function SignUp() {
               value={shopName}
               onChange={e => setShopName(e.target.value)}
               placeholder="My Clothing Shop"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-900 bg-white"
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-900 bg-cream"
             />
           </div>
           <div>
@@ -56,7 +56,7 @@ export default function SignUp() {
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-900 bg-white"
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-900 bg-cream"
             />
           </div>
           <div>
@@ -66,7 +66,7 @@ export default function SignUp() {
               value={password}
               onChange={e => setPassword(e.target.value)}
               placeholder="Min 6 characters"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-900 bg-white"
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-900 bg-cream"
             />
           </div>
 
@@ -75,7 +75,7 @@ export default function SignUp() {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="w-full bg-brand-600 text-white py-3 rounded-xl font-semibold hover:bg-brand-700 disabled:opacity-50"
+            className="w-full bg-brand-600 text-cream py-3 rounded-xl font-semibold hover:bg-brand-700 disabled:opacity-50"
           >
             {loading ? 'Creating account...' : 'Create Free Account'}
           </button>

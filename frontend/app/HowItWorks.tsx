@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 
-const card = 'w-full max-w-xs rounded-2xl bg-white p-6 shadow-sm'
+const card = 'w-full max-w-xs rounded-2xl bg-cream p-6 shadow-sm'
 const line = 'h-9 rounded-lg border border-gray-200 px-3 text-sm leading-9 text-gray-700'
 
 const steps = [
@@ -16,7 +16,7 @@ const steps = [
         <p className="text-center font-semibold text-brand-900">Welcome to TryOn.ai</p>
         <div className={line}>My Clothing Shop</div>
         <div className={line}>you@example.com</div>
-        <div className="rounded-full bg-brand-600 py-2 text-center text-sm font-semibold text-white">Create free account</div>
+        <div className="rounded-full bg-brand-600 py-2 text-center text-sm font-semibold text-cream">Create free account</div>
       </div>
     ),
   },
@@ -38,7 +38,7 @@ const steps = [
       <div className={`${card} text-center`}>
         <img src="/garments/cutouts/pink-stripe-shirt.webp" alt="" className="mx-auto h-44 object-contain" />
         <p className="mt-3 text-sm font-semibold text-brand-900">Pink Stripe Shirt</p>
-        <div className="mt-3 rounded-full bg-brand-900 py-2 text-sm font-semibold text-white">Try it on</div>
+        <div className="mt-3 rounded-full bg-brand-900 py-2 text-sm font-semibold text-cream">Try it on</div>
       </div>
     ),
   },
@@ -55,7 +55,7 @@ const steps = [
 
 const panel = 'flex aspect-square w-full items-center justify-center rounded-[2.5rem] p-8'
 // one palette colour per step
-const tones = ['bg-moss', 'bg-tan', 'bg-bone', 'bg-cafe']
+const tones = ['bg-peach', 'bg-cream', 'bg-red', 'bg-plum']
 
 export default function HowItWorks() {
   const [active, setActive] = useState(0)
@@ -96,18 +96,18 @@ export default function HowItWorks() {
   return (
     <section className="bg-brand-600 px-6 py-16">
       <div className="mx-auto max-w-6xl">
-      <h2 className="text-center text-4xl font-semibold leading-tight tracking-tight text-bone sm:text-6xl sm:leading-tight">
+      <h2 className="text-center text-4xl font-semibold leading-tight tracking-tight text-peach sm:text-6xl sm:leading-tight">
         <span className="block">Easy to set up,</span>
-        <span className="block"><span className="rounded-lg bg-tan px-2 text-brand-900">simple</span> to use</span>
+        <span className="block"><span className="rounded-lg bg-red px-2 text-cream">simple</span> to use</span>
       </h2>
 
       <div className="mt-8 lg:grid lg:grid-cols-[1fr_1fr_auto] lg:gap-12">
         <ol>
           {steps.map((step, i) => (
             <li key={step.title} data-step={i} ref={(el) => { refs.current[i] = el }} className="flex flex-col justify-center py-8 lg:min-h-[60vh] lg:py-0">
-              <p className="text-base font-semibold text-tan">How it works, step {i + 1}</p>
-              <h3 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">{step.title}</h3>
-              <p className="mt-4 max-w-md text-lg leading-relaxed text-bone sm:text-xl">{step.text}</p>
+              <p className="text-base font-semibold text-peach">How it works, step {i + 1}</p>
+              <h3 className="mt-3 font-serif text-4xl font-bold leading-tight text-cream sm:text-5xl">{step.title}</h3>
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-peach sm:text-xl">{step.text}</p>
               <div className={`${panel} ${tones[i]} mt-6 max-w-md lg:hidden`}>{step.visual}</div>
             </li>
           ))}
@@ -134,7 +134,7 @@ export default function HowItWorks() {
                 aria-label={`Step ${i + 1}: ${step.title}`}
                 aria-current={i === active ? 'step' : undefined}
                 onClick={() => goTo(i)}
-                className={`h-9 w-9 rounded-full text-base font-semibold transition-colors duration-300 ${i === active ? 'bg-tan text-brand-900' : 'text-bone'}`}
+                className={`h-9 w-9 rounded-full text-base font-semibold transition-colors duration-300 ${i === active ? 'bg-red text-cream' : 'text-peach'}`}
               >
                 {i + 1}
               </button>

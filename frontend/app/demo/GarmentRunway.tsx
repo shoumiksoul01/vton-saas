@@ -95,7 +95,7 @@ export default function GarmentRunway({ garments, index, disabled, onChange }: P
               aria-pressed={i === index}
               disabled={disabled}
               onClick={() => go(i)}
-              className={`h-10 w-8 rounded border p-0.5 ${i === index ? 'border-brand-900 bg-white/60' : 'border-transparent'}`}
+              className={`h-10 w-8 rounded border p-0.5 ${i === index ? 'border-brand-900 bg-cream/60' : 'border-transparent'}`}
             >
               <img src={g.cutout} alt="" className="h-full w-full object-contain" />
             </button>

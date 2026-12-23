@@ -15,7 +15,7 @@ const sections = [
 
 export default function Privacy() {
   return (
-    <main className="min-h-screen bg-white text-gray-800">
+    <main className="min-h-screen bg-cream text-gray-800">
       <div className="mx-auto max-w-2xl px-6 py-16">
         <Link href="/" className="font-bold text-brand-600">TryOn.ai</Link>
         <h1 className="mt-8 text-4xl font-bold text-brand-950">Privacy policy</h1>
