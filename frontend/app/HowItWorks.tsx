@@ -1,9 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 
 const card = 'w-full max-w-xs rounded-2xl bg-white p-6 shadow-sm'
-const line = 'h-9 rounded-lg border border-gray-200 px-3 text-sm leading-9 text-gray-400'
+const line = 'h-9 rounded-lg border border-gray-200 px-3 text-sm leading-9 text-gray-700'
 
 const steps = [
   {
@@ -56,6 +58,26 @@ const panel = 'flex aspect-square w-full items-center justify-center rounded-[2.
 export default function HowItWorks() {
   const [active, setActive] = useState(0)
   const refs = useRef<(HTMLLIElement | null)[]>([])
+  const lenisRef = useRef<Lenis | null>(null)
+
+  useEffect(() => {
+    // eased wheel scrolling, left off for people who prefer reduced motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.09 })
+    lenisRef.current = lenis
+    return () => {
+      lenis.destroy()
+      lenisRef.current = null
+    }
+  }, [])
+
+  function goTo(i: number) {
+    const el = refs.current[i]
+    if (!el) return
+    const offset = -(window.innerHeight - el.offsetHeight) / 2
+    if (lenisRef.current) lenisRef.current.scrollTo(el, { offset })
+    else el.scrollIntoView({ block: 'center' })
+  }
 
   useEffect(() => {
     // the step crossing the middle of the screen becomes the active one
@@ -70,28 +92,28 @@ export default function HowItWorks() {
   }, [])
 
   return (
-    <section className="mx-auto max-w-6xl px-6 py-24">
-      <h2 className="mx-auto max-w-2xl text-center text-4xl font-medium tracking-tight text-gray-900 sm:text-6xl">
+    <section className="mx-auto max-w-6xl px-6 py-16">
+      <h2 className="mx-auto max-w-2xl text-center text-4xl font-semibold tracking-tight text-gray-950 sm:text-6xl">
         Easy to set up, <span className="rounded-lg bg-indigo-100 px-2">simple</span> to use
       </h2>
 
-      <div className="mt-12 lg:grid lg:grid-cols-[1fr_1fr_auto] lg:gap-12">
+      <div className="mt-8 lg:grid lg:grid-cols-[1fr_1fr_auto] lg:gap-12">
         <ol>
           {steps.map((step, i) => (
-            <li key={step.title} data-step={i} ref={(el) => { refs.current[i] = el }} className="flex flex-col justify-center py-10 lg:min-h-[70vh] lg:py-0">
-              <p className="text-sm text-gray-500">How it works, step {i + 1}</p>
-              <h3 className="mt-3 font-serif text-4xl leading-tight text-gray-900 sm:text-5xl">{step.title}</h3>
-              <p className="mt-4 max-w-sm text-gray-600">{step.text}</p>
+            <li key={step.title} data-step={i} ref={(el) => { refs.current[i] = el }} className="flex flex-col justify-center py-8 lg:min-h-[60vh] lg:py-0">
+              <p className="text-base font-semibold text-indigo-700">How it works, step {i + 1}</p>
+              <h3 className="mt-3 font-serif text-4xl font-bold leading-tight text-gray-950 sm:text-5xl">{step.title}</h3>
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-gray-800 sm:text-xl">{step.text}</p>
               <div className={`${panel} mt-6 max-w-md lg:hidden`}>{step.visual}</div>
             </li>
           ))}
         </ol>
 
         <div className="hidden lg:block">
-          <div className="sticky top-0 flex h-screen items-center">
-            <div className="relative aspect-square w-full">
+          <div className="sticky top-[20vh] flex h-[60vh] items-center">
+            <div className="relative mx-auto aspect-square w-full max-w-[60vh]">
               {steps.map((step, i) => (
-                <div key={step.title} aria-hidden={i !== active} className={`${panel} absolute inset-0 transition-all duration-500 motion-reduce:transition-none ${i === active ? 'opacity-100' : 'translate-y-4 opacity-0'}`}>
+                <div key={step.title} aria-hidden={i !== active} className={`${panel} absolute inset-0 transition-all duration-700 ease-out motion-reduce:transition-none ${i === active ? 'opacity-100' : 'translate-y-4 opacity-0'}`}>
                   {step.visual}
                 </div>
               ))}
@@ -100,15 +122,15 @@ export default function HowItWorks() {
         </div>
 
         <div className="hidden lg:block">
-          <div className="sticky top-0 flex h-screen flex-col items-center justify-center gap-3">
+          <div className="sticky top-[20vh] flex h-[60vh] flex-col items-center justify-center gap-3">
             {steps.map((step, i) => (
               <button
                 key={step.title}
                 type="button"
                 aria-label={`Step ${i + 1}: ${step.title}`}
                 aria-current={i === active ? 'step' : undefined}
-                onClick={() => refs.current[i]?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
-                className={`h-7 w-7 rounded-full text-sm ${i === active ? 'bg-indigo-600 text-white' : 'text-gray-600'}`}
+                onClick={() => goTo(i)}
+                className={`h-9 w-9 rounded-full text-base font-semibold transition-colors duration-300 ${i === active ? 'bg-indigo-600 text-white' : 'text-gray-800'}`}
               >
                 {i + 1}
               </button>
