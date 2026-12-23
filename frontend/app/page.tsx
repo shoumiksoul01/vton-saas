@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-ink text-white">
       {/* Navbar */}
-      <nav className="flex items-center justify-between px-8 py-4 border-b">
+      <nav className="flex items-center justify-between px-8 py-4 border-b border-white/10">
         <span className="text-xl font-bold text-orange">TryOn.ai</span>
         <div className="flex items-center gap-4">
           <Link href="/auth/login" className="text-silver hover:text-orange">Login</Link>
