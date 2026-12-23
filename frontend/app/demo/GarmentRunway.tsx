@@ -86,7 +86,7 @@ export default function GarmentRunway({ garments, index, disabled, onChange }: P
       <div className="flex flex-col items-center gap-3 p-4 sm:p-6">
         <p aria-live="polite" className="text-xl font-semibold">{current.name}</p>
         <div className="flex items-center justify-center gap-1">
-          <button type="button" aria-label="Previous garment" disabled={disabled} onClick={() => go(index - 1)} className="px-2 py-1 text-xl disabled:opacity-30">←</button>
+          <button type="button" aria-label="Previous garment" disabled={disabled} onClick={() => go(index - 1)} className="btn glass h-10 w-10 rounded-full text-xl disabled:opacity-30">←</button>
           {garments.map((g, i) => (
             <button
               key={g.id}
@@ -100,7 +100,7 @@ export default function GarmentRunway({ garments, index, disabled, onChange }: P
               <img src={g.cutout} alt="" className="h-full w-full object-contain" />
             </button>
           ))}
-          <button type="button" aria-label="Next garment" disabled={disabled} onClick={() => go(index + 1)} className="px-2 py-1 text-xl disabled:opacity-30">→</button>
+          <button type="button" aria-label="Next garment" disabled={disabled} onClick={() => go(index + 1)} className="btn glass h-10 w-10 rounded-full text-xl disabled:opacity-30">→</button>
         </div>
       </div>
     </section>

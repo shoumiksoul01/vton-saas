@@ -52,7 +52,7 @@ export default function Pricing() {
               </ul>
 
               {plan.href ? (
-                <Link href={plan.href} className={`${button} bg-orange text-ink hover:bg-orange/90`}>{plan.cta}</Link>
+                <Link href={plan.href} className={`${button} btn btn-shine bg-orange text-ink`}>{plan.cta}</Link>
               ) : (
                 <span className={`${button} bg-white/10 text-white`}>{plan.cta}</span>
               )}

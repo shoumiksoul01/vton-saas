@@ -123,7 +123,7 @@ export default function DemoPage() {
           }}
         />
 
-        <section aria-label="Your try-on" className="rounded-3xl bg-white/5 p-5 sm:p-6">
+        <section aria-label="Your try-on" className="glass rounded-3xl p-5 sm:p-6">
           <h2 className="text-2xl font-semibold tracking-tight">{resultImage ? 'Here’s your look' : 'See it on you'}</h2>
           <p className="mt-1 mb-4 text-sm text-silver">
             Use a front-facing, well-lit photo showing your upper body. It is sent to a third-party AI model to make the preview.
@@ -152,7 +152,7 @@ export default function DemoPage() {
           <button
             onClick={resultImage ? handleDownload : handleTryOn}
             disabled={loading || !personFile}
-            className="mt-4 w-full rounded-full bg-orange py-3.5 font-medium text-ink disabled:opacity-40"
+            className="btn btn-shine mt-4 w-full rounded-full bg-orange py-3.5 font-medium text-ink disabled:opacity-40"
           >
             {loading ? `Creating your look… ${seconds}s` : resultImage ? 'Download' : 'Try it on'}
           </button>

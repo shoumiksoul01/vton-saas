@@ -41,8 +41,8 @@ export default function Dashboard() {
   data-garment-desc="white cotton shirt">Try it on</button>`
 
   return (
-    <main className="min-h-screen bg-ink">
-      <nav className="bg-bark border-b px-6 py-4 flex justify-between items-center">
+    <main className="glow min-h-screen bg-ink">
+      <nav className="sticky top-0 z-50 bg-ink/60 backdrop-blur-xl border-b border-white/10 px-6 py-4 flex justify-between items-center">
         <Link href="/" className="text-xl font-bold text-orange">TryOn.ai</Link>
         <div className="flex items-center gap-4">
           <span className="text-sm text-white font-medium">{email}</span>
@@ -59,7 +59,7 @@ export default function Dashboard() {
         <h1 className="text-2xl font-bold text-white mb-1">Dashboard</h1>
         <p className="text-silver text-sm mb-8">Manage your TryOn.ai integration</p>
 
-        <div className="bg-bark rounded-2xl border border-white/15 p-6 mb-6">
+        <div className="glass rounded-2xl p-6 mb-6">
           <h2 className="text-base font-semibold text-white mb-1">Your API Key</h2>
           <p className="text-xs text-silver mb-3">Keep this private. Use it in your embed code below.</p>
           <div className="flex gap-2">
@@ -71,14 +71,14 @@ export default function Dashboard() {
             />
             <button
               onClick={handleCopy}
-              className="px-4 py-2 bg-orange text-ink rounded-lg text-sm font-medium hover:bg-orange/90"
+              className="btn btn-shine px-4 py-2 bg-orange text-ink rounded-lg text-sm font-medium"
             >
               {copied ? 'Copied!' : 'Copy'}
             </button>
           </div>
         </div>
 
-        <div className="bg-bark rounded-2xl border border-white/15 p-6 mb-6">
+        <div className="glass rounded-2xl p-6 mb-6">
           <h2 className="text-base font-semibold text-white mb-1">Embed Code</h2>
           <p className="text-xs text-silver mb-3">
             1. Paste this script once, just before the closing body tag of your product pages.
@@ -90,7 +90,7 @@ export default function Dashboard() {
           <div className="bg-ink rounded-lg p-4 text-orange text-xs font-mono overflow-x-auto whitespace-pre">{buttonCode}</div>
         </div>
 
-        <div className="bg-bark rounded-2xl border border-white/15 p-6">
+        <div className="glass rounded-2xl p-6">
           <h2 className="text-base font-semibold text-white mb-1">Plan</h2>
           <div className="flex items-center justify-between">
             <div>

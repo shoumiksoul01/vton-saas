@@ -40,8 +40,8 @@ export default function HeroRunway() {
           </h1>
           <p className="mt-4 max-w-sm text-silver">A virtual try-on widget for online clothing shops.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/auth/signup" className="rounded-full bg-orange px-6 py-3 font-semibold text-ink">Start free</Link>
-            <Link href="/demo" className="rounded-full border border-white/40 px-6 py-3 font-semibold">See live demo</Link>
+            <Link href="/auth/signup" className="btn btn-shine rounded-full bg-orange px-6 py-3 font-semibold text-ink">Start free</Link>
+            <Link href="/demo" className="btn glass rounded-full px-6 py-3 font-semibold">See live demo</Link>
           </div>
         </div>
 
@@ -73,8 +73,8 @@ export default function HeroRunway() {
             />
           ))}
 
-          <button type="button" aria-label="Previous garment" onClick={() => go(-1)} className="absolute bottom-4 left-4 z-10 h-11 w-11 rounded-full border border-white/40 bg-white/10 lg:left-[24%]">←</button>
-          <button type="button" aria-label="Next garment" onClick={() => go(1)} className="absolute bottom-4 right-4 z-10 h-11 w-11 rounded-full border border-white/40 bg-white/10 lg:right-[24%]">→</button>
+          <button type="button" aria-label="Previous garment" onClick={() => go(-1)} className="absolute bottom-4 left-4 z-10 h-11 w-11 rounded-full btn glass lg:left-[24%]">←</button>
+          <button type="button" aria-label="Next garment" onClick={() => go(1)} className="absolute bottom-4 right-4 z-10 h-11 w-11 rounded-full btn glass lg:right-[24%]">→</button>
         </div>
       </div>
     </section>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 
-const card = 'w-full max-w-xs rounded-2xl bg-bark p-6 shadow-sm'
+const card = 'w-full max-w-xs glass rounded-2xl p-6'
 const line = 'h-9 rounded-lg border border-white/15 px-3 text-sm leading-9 text-white'
 
 const steps = [
@@ -53,9 +53,9 @@ const steps = [
   },
 ]
 
-const panel = 'flex aspect-square w-full items-center justify-center rounded-[2.5rem] p-8'
+const panel = 'flex aspect-square w-full items-center justify-center rounded-[2.5rem] border border-white/15 p-8 backdrop-blur-xl'
 // one palette colour per step
-const tones = ['bg-orange', 'bg-silver', 'bg-ink', 'bg-[#6b3a25]']
+const tones = ['bg-orange/40', 'bg-white/15', 'bg-ink/60', 'bg-orange/20']
 
 export default function HowItWorks() {
   const [active, setActive] = useState(0)
@@ -94,7 +94,7 @@ export default function HowItWorks() {
   }, [])
 
   return (
-    <section className="bg-bark px-6 py-16">
+    <section className="glow bg-bark px-6 py-16">
       <div className="mx-auto max-w-6xl">
       <h2 className="text-center text-4xl font-semibold leading-tight tracking-tight text-orange sm:text-6xl sm:leading-tight">
         <span className="block">Easy to set up,</span>
@@ -134,7 +134,7 @@ export default function HowItWorks() {
                 aria-label={`Step ${i + 1}: ${step.title}`}
                 aria-current={i === active ? 'step' : undefined}
                 onClick={() => goTo(i)}
-                className={`h-9 w-9 rounded-full text-base font-semibold transition-colors duration-300 ${i === active ? 'bg-orange text-ink' : 'text-silver'}`}
+                className={`btn h-9 w-9 rounded-full text-base font-semibold ${i === active ? 'bg-orange text-ink' : 'glass text-silver'}`}
               >
                 {i + 1}
               </button>
