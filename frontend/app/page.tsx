@@ -2,6 +2,7 @@ import Link from 'next/link'
 import HeroRunway from './HeroRunway'
 import HowItWorks from './HowItWorks'
 import Pricing from './Pricing'
+import BeforeAfter from './BeforeAfter'
 import Footer from './Footer'
 
 export default function Home() {
@@ -17,6 +18,8 @@ export default function Home() {
       </nav>
 
       <HeroRunway />
+
+      <BeforeAfter />
 
       <HowItWorks />
 
