@@ -40,7 +40,7 @@ export default function GarmentRunway({ garments, index, disabled, onChange }: P
       style={{ backgroundColor: current.color }}
     >
       <div
-        className="relative h-[360px] sm:h-[460px] touch-pan-y"
+        className="relative h-[360px] sm:h-[500px] touch-pan-y [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
         onPointerDown={(e) => { startX.current = e.clientX }}
         onPointerUp={(e) => {
           if (startX.current === null) return
@@ -83,9 +83,9 @@ export default function GarmentRunway({ garments, index, disabled, onChange }: P
         })}
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-end gap-3 p-4 sm:p-6">
-        <p aria-live="polite" className="sm:w-52 text-xl font-semibold">{current.name}</p>
-        <div className="flex flex-1 items-center justify-center gap-1">
+      <div className="flex flex-col items-center gap-3 p-4 sm:p-6">
+        <p aria-live="polite" className="text-xl font-semibold">{current.name}</p>
+        <div className="flex items-center justify-center gap-1">
           <button type="button" aria-label="Previous garment" disabled={disabled} onClick={() => go(index - 1)} className="px-2 py-1 text-xl disabled:opacity-30">←</button>
           {garments.map((g, i) => (
             <button
@@ -102,7 +102,6 @@ export default function GarmentRunway({ garments, index, disabled, onChange }: P
           ))}
           <button type="button" aria-label="Next garment" disabled={disabled} onClick={() => go(index + 1)} className="px-2 py-1 text-xl disabled:opacity-30">→</button>
         </div>
-        <div className="hidden sm:block sm:w-52" />
       </div>
     </section>
   )

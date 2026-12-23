@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { demoTryOn } from '@/lib/api'
 import GarmentRunway, { type Garment } from './GarmentRunway'
 
@@ -43,9 +44,20 @@ export default function DemoPage() {
   const [resultImage, setResultImage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  function handlePhotoChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
-    if (!file) return
+  const [seconds, setSeconds] = useState(0)
+
+  useEffect(() => {
+    if (!loading) return
+    const timer = setInterval(() => setSeconds((n) => n + 1), 1000)
+    return () => clearInterval(timer)
+  }, [loading])
+
+  function choosePhoto(file: File | undefined) {
+    if (!file || loading) return
+    if (!file.type.startsWith('image/')) {
+      setError('That file is not an image. Choose a JPG, PNG or WebP photo.')
+      return
+    }
     setPersonFile(file)
     setPersonPreview(URL.createObjectURL(file))
     setResultImage(null)
@@ -58,6 +70,7 @@ export default function DemoPage() {
       return
     }
 
+    setSeconds(0)
     setLoading(true)
     setError(null)
     setResultImage(null)
@@ -89,67 +102,67 @@ export default function DemoPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Fake shop header */}
-      <header className="bg-white border-b border-gray-200 px-6 py-4">
-        <h1 className="text-xl font-bold text-gray-900">Fashion Store BD</h1>
-        <p className="text-sm text-gray-500">Powered by TryOn.ai</p>
+    <div
+      className="min-h-screen font-sans text-gray-900 transition-colors duration-700 motion-reduce:transition-none"
+      style={{ backgroundColor: selectedGarment.color }}
+    >
+      <header className="mx-auto flex max-w-7xl items-baseline justify-between px-6 py-5">
+        <h1 className="text-xl font-semibold tracking-tight">Fashion Store BD</h1>
+        <Link href="/" className="text-sm text-gray-600 hover:text-gray-900">Powered by TryOn.ai</Link>
       </header>
 
-      <main className="max-w-5xl mx-auto px-6 py-8">
-        <section className="mb-8">
-          <h2 className="text-sm font-semibold text-gray-900 mb-2">1 — Pick a garment</h2>
-          <GarmentRunway
-            garments={garments}
-            index={garmentIndex}
-            disabled={loading}
-            onChange={(next) => {
-              setGarmentIndex(next)
-              setResultImage(null)
-              setError(null)
-            }}
-          />
-        </section>
-
-        {/* Step 2: Upload photo */}
-        <section className="mb-8">
-          <h2 className="text-sm font-semibold text-gray-900 mb-2">2 — Upload your photo</h2>
-          <label className="block border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer bg-white text-gray-900">
-            <input type="file" accept="image/*" onChange={handlePhotoChange} className="hidden" />
-            {personPreview ? (
-              <img src={personPreview} alt="preview" className="max-h-64 mx-auto rounded" />
-            ) : (
-              <span className="text-gray-500">Click or drag image here</span>
-            )}
-          </label>
-        </section>
-
-        {/* Try on button */}
-        <button
-          onClick={handleTryOn}
+      <main className="mx-auto grid max-w-7xl gap-6 px-4 pb-10 sm:px-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-center">
+        <GarmentRunway
+          garments={garments}
+          index={garmentIndex}
           disabled={loading}
-          className="w-full bg-gray-900 text-white py-3 rounded-lg font-medium disabled:opacity-50"
-        >
-          {loading ? 'Generating (this may take up to 2 minutes)...' : 'Try it on'}
-        </button>
+          onChange={(next) => {
+            setGarmentIndex(next)
+            setResultImage(null)
+            setError(null)
+          }}
+        />
 
-        {error && <p className="text-red-600 text-sm mt-3">{error}</p>}
+        <section aria-label="Your try-on" className="rounded-3xl bg-white/70 p-5 sm:p-6">
+          <h2 className="text-2xl font-semibold tracking-tight">{resultImage ? 'Here’s your look' : 'See it on you'}</h2>
+          <p className="mt-1 mb-4 text-sm text-gray-600">
+            Use a front-facing, well-lit photo showing your upper body. It is sent to a third-party AI model to make the preview.
+          </p>
 
-        {/* Result */}
-        {resultImage && (
-          <section className="mt-8">
-            <div className="flex items-center gap-2 mb-2">
-              <h2 className="text-sm font-semibold text-gray-900">Result</h2>
-            </div>
-            <img src={resultImage} alt="result" className="rounded-lg max-w-md w-full" />
-            <button
-              onClick={handleDownload}
-              className="mt-4 block bg-white border border-gray-300 text-gray-900 px-4 py-2 rounded-lg text-sm"
+          {resultImage ? (
+            <img src={resultImage} alt={`You wearing the ${selectedGarment.name}`} className="mx-auto max-h-[420px] rounded-2xl" />
+          ) : (
+            <label
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault()
+                choosePhoto(e.dataTransfer.files[0])
+              }}
+              className="flex h-72 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-400/60 bg-white/60 p-3 text-center focus-within:border-gray-900"
             >
-              Download
-            </button>
-          </section>
-        )}
+              <input type="file" accept="image/*" disabled={loading} onChange={(e) => choosePhoto(e.target.files?.[0])} className="sr-only" />
+              {personPreview ? (
+                <img src={personPreview} alt="Your photo" className="max-h-full rounded-xl" />
+              ) : (
+                <span className="text-gray-600">Drop your photo here, or click to choose</span>
+              )}
+            </label>
+          )}
+
+          <button
+            onClick={resultImage ? handleDownload : handleTryOn}
+            disabled={loading || !personFile}
+            className="mt-4 w-full rounded-full bg-gray-900 py-3.5 font-medium text-white disabled:opacity-40"
+          >
+            {loading ? `Creating your look… ${seconds}s` : resultImage ? 'Download' : 'Try it on'}
+          </button>
+          {resultImage && (
+            <button onClick={() => setResultImage(null)} className="mt-2 w-full py-2 text-sm underline">Use a different photo</button>
+          )}
+
+          {loading && <p role="status" className="mt-3 text-center text-sm text-gray-600">This can take up to 2 minutes. Keep this page open.</p>}
+          {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
+        </section>
       </main>
     </div>
   )
