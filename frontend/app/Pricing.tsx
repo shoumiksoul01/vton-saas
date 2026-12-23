@@ -25,36 +25,36 @@ const button = 'mt-auto block rounded-full px-6 py-3 text-center font-semibold'
 
 export default function Pricing() {
   return (
-    <section className="overflow-hidden bg-peach px-6 py-20">
+    <section className="overflow-hidden bg-[radial-gradient(ellipse_at_100%_40%,#8a3a1a,#453027_35%,#161316_75%)] px-6 py-20">
       <div className="relative mx-auto max-w-3xl">
         {/* the oversized heading sits behind the glass cards */}
-        <h2 className="select-none text-center text-[25vw] font-extrabold leading-none tracking-tighter text-red md:text-[13rem]">
+        <h2 className="select-none text-center text-[25vw] font-extrabold leading-none tracking-tighter text-orange md:text-[13rem]">
           Pricing
         </h2>
 
         <div className="relative -mt-[9vw] grid gap-4 md:-mt-20 md:grid-cols-2">
           {plans.map((plan) => (
-            <div key={plan.name} className="flex flex-col rounded-3xl border border-cream/80 bg-cream/30 p-8 shadow-xl shadow-brand-950/10 backdrop-blur-lg">
-              <h3 className="font-semibold text-brand-900">{plan.name} plan</h3>
-              <p className="mt-3 text-5xl font-bold tracking-tight text-brand-950">
+            <div key={plan.name} className="flex flex-col rounded-3xl border border-white/20 bg-white/5 p-8 shadow-xl shadow-black/40 backdrop-blur-lg">
+              <h3 className="font-semibold text-white">{plan.name} plan</h3>
+              <p className="mt-3 text-5xl font-bold tracking-tight text-white">
                 {plan.price}
-                <span className="text-3xl text-gray-600">{plan.per}</span>
+                <span className="text-3xl text-silver">{plan.per}</span>
               </p>
-              <p className="mt-2 text-sm text-gray-700">{plan.note}</p>
+              <p className="mt-2 text-sm text-white">{plan.note}</p>
 
-              <ul className="my-8 space-y-4 border-t border-brand-900/10 pt-8">
+              <ul className="my-8 space-y-4 border-t border-white/15 pt-8">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-center gap-3 text-sm text-gray-800">
-                    <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs text-brand-700">✓</span>
+                  <li key={f} className="flex items-center gap-3 text-sm text-white">
+                    <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange/20 text-xs text-orange">✓</span>
                     {f}
                   </li>
                 ))}
               </ul>
 
               {plan.href ? (
-                <Link href={plan.href} className={`${button} bg-brand-600 text-cream hover:bg-brand-700`}>{plan.cta}</Link>
+                <Link href={plan.href} className={`${button} bg-orange text-ink hover:bg-orange/90`}>{plan.cta}</Link>
               ) : (
-                <span className={`${button} bg-brand-900/10 text-gray-700`}>{plan.cta}</span>
+                <span className={`${button} bg-white/10 text-white`}>{plan.cta}</span>
               )}
             </div>
           ))}

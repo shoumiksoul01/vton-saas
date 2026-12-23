@@ -41,14 +41,14 @@ export default function Dashboard() {
   data-garment-desc="white cotton shirt">Try it on</button>`
 
   return (
-    <main className="min-h-screen bg-gray-50">
-      <nav className="bg-cream border-b px-6 py-4 flex justify-between items-center">
-        <Link href="/" className="text-xl font-bold text-brand-600">TryOn.ai</Link>
+    <main className="min-h-screen bg-ink">
+      <nav className="bg-bark border-b px-6 py-4 flex justify-between items-center">
+        <Link href="/" className="text-xl font-bold text-orange">TryOn.ai</Link>
         <div className="flex items-center gap-4">
-          <span className="text-sm text-gray-800 font-medium">{email}</span>
+          <span className="text-sm text-white font-medium">{email}</span>
           <button
             onClick={handleLogout}
-            className="text-sm text-gray-700 font-medium hover:text-red-500"
+            className="text-sm text-white font-medium hover:text-red-400"
           >
             Log out
           </button>
@@ -56,48 +56,48 @@ export default function Dashboard() {
       </nav>
 
       <div className="max-w-3xl mx-auto px-4 py-10">
-        <h1 className="text-2xl font-bold text-brand-900 mb-1">Dashboard</h1>
-        <p className="text-gray-600 text-sm mb-8">Manage your TryOn.ai integration</p>
+        <h1 className="text-2xl font-bold text-white mb-1">Dashboard</h1>
+        <p className="text-silver text-sm mb-8">Manage your TryOn.ai integration</p>
 
-        <div className="bg-cream rounded-2xl border border-gray-200 p-6 mb-6">
-          <h2 className="text-base font-semibold text-brand-900 mb-1">Your API Key</h2>
-          <p className="text-xs text-gray-500 mb-3">Keep this private. Use it in your embed code below.</p>
+        <div className="bg-bark rounded-2xl border border-white/15 p-6 mb-6">
+          <h2 className="text-base font-semibold text-white mb-1">Your API Key</h2>
+          <p className="text-xs text-silver mb-3">Keep this private. Use it in your embed code below.</p>
           <div className="flex gap-2">
             <input
               type="text"
               value={apiKey}
               readOnly
-              className="flex-1 border border-gray-300 rounded-lg px-4 py-2 text-sm font-mono bg-gray-50 text-brand-900"
+              className="flex-1 border border-white/15 rounded-lg px-4 py-2 text-sm font-mono bg-ink text-white"
             />
             <button
               onClick={handleCopy}
-              className="px-4 py-2 bg-brand-600 text-cream rounded-lg text-sm font-medium hover:bg-brand-700"
+              className="px-4 py-2 bg-orange text-ink rounded-lg text-sm font-medium hover:bg-orange/90"
             >
               {copied ? 'Copied!' : 'Copy'}
             </button>
           </div>
         </div>
 
-        <div className="bg-cream rounded-2xl border border-gray-200 p-6 mb-6">
-          <h2 className="text-base font-semibold text-brand-900 mb-1">Embed Code</h2>
-          <p className="text-xs text-gray-500 mb-3">
+        <div className="bg-bark rounded-2xl border border-white/15 p-6 mb-6">
+          <h2 className="text-base font-semibold text-white mb-1">Embed Code</h2>
+          <p className="text-xs text-silver mb-3">
             1. Paste this script once, just before the closing body tag of your product pages.
           </p>
-          <div className="bg-brand-900 rounded-lg p-4 text-peach text-xs font-mono overflow-x-auto whitespace-pre">{embedCode}</div>
-          <p className="text-xs text-gray-500 mt-4 mb-3">
+          <div className="bg-ink rounded-lg p-4 text-orange text-xs font-mono overflow-x-auto whitespace-pre">{embedCode}</div>
+          <p className="text-xs text-silver mt-4 mb-3">
             2. Add this button next to each product, with that product&apos;s own image address.
           </p>
-          <div className="bg-brand-900 rounded-lg p-4 text-peach text-xs font-mono overflow-x-auto whitespace-pre">{buttonCode}</div>
+          <div className="bg-ink rounded-lg p-4 text-orange text-xs font-mono overflow-x-auto whitespace-pre">{buttonCode}</div>
         </div>
 
-        <div className="bg-cream rounded-2xl border border-gray-200 p-6">
-          <h2 className="text-base font-semibold text-brand-900 mb-1">Plan</h2>
+        <div className="bg-bark rounded-2xl border border-white/15 p-6">
+          <h2 className="text-base font-semibold text-white mb-1">Plan</h2>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-700">Current plan: <span className="font-semibold text-brand-600">Starter (Free)</span></p>
-              <p className="text-xs text-gray-500 mt-1">50 try-ons per month included</p>
+              <p className="text-sm text-white">Current plan: <span className="font-semibold text-orange">Starter (Free)</span></p>
+              <p className="text-xs text-silver mt-1">50 try-ons per month included</p>
             </div>
-            <span className="text-sm text-gray-500">Pro coming soon</span>
+            <span className="text-sm text-silver">Pro coming soon</span>
           </div>
         </div>
       </div>

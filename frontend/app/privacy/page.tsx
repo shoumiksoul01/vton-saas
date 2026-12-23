@@ -15,14 +15,14 @@ const sections = [
 
 export default function Privacy() {
   return (
-    <main className="min-h-screen bg-cream text-gray-800">
+    <main className="min-h-screen bg-ink text-silver">
       <div className="mx-auto max-w-2xl px-6 py-16">
-        <Link href="/" className="font-bold text-brand-600">TryOn.ai</Link>
-        <h1 className="mt-8 text-4xl font-bold text-brand-950">Privacy policy</h1>
-        <p className="mt-2 text-sm text-gray-500">Last updated 24 December 2026</p>
+        <Link href="/" className="font-bold text-orange">TryOn.ai</Link>
+        <h1 className="mt-8 text-4xl font-bold text-white">Privacy policy</h1>
+        <p className="mt-2 text-sm text-silver">Last updated 24 December 2026</p>
         {sections.map(([title, text]) => (
           <section key={title} className="mt-8">
-            <h2 className="text-xl font-semibold text-brand-950">{title}</h2>
+            <h2 className="text-xl font-semibold text-white">{title}</h2>
             <p className="mt-2 leading-relaxed">{text}</p>
           </section>
         ))}

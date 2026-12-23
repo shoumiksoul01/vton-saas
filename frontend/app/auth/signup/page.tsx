@@ -31,59 +31,59 @@ export default function SignUp() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-brand-50 to-cream flex items-center justify-center px-4">
-      <div className="bg-cream rounded-2xl shadow-lg p-8 w-full max-w-md">
+    <main className="min-h-screen bg-gradient-to-b from-bark to-ink flex items-center justify-center px-4">
+      <div className="bg-bark rounded-2xl shadow-lg p-8 w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href="/" className="text-2xl font-bold text-brand-600">TryOn.ai</Link>
-          <p className="text-gray-500 mt-2">Create your free account</p>
+          <Link href="/" className="text-2xl font-bold text-orange">TryOn.ai</Link>
+          <p className="text-silver mt-2">Create your free account</p>
         </div>
 
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Shop Name</label>
+            <label className="block text-sm font-medium text-white mb-1">Shop Name</label>
             <input
               type="text"
               value={shopName}
               onChange={e => setShopName(e.target.value)}
               placeholder="My Clothing Shop"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-900 bg-cream"
+              className="w-full border border-white/15 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange text-white bg-bark"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <label className="block text-sm font-medium text-white mb-1">Email</label>
             <input
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-900 bg-cream"
+              className="w-full border border-white/15 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange text-white bg-bark"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <label className="block text-sm font-medium text-white mb-1">Password</label>
             <input
               type="password"
               value={password}
               onChange={e => setPassword(e.target.value)}
               placeholder="Min 6 characters"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-900 bg-cream"
+              className="w-full border border-white/15 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange text-white bg-bark"
             />
           </div>
 
-          {error && <p className="text-red-500 text-sm">{error}</p>}
+          {error && <p className="text-red-400 text-sm">{error}</p>}
 
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="w-full bg-brand-600 text-cream py-3 rounded-xl font-semibold hover:bg-brand-700 disabled:opacity-50"
+            className="w-full bg-orange text-ink py-3 rounded-xl font-semibold hover:bg-orange/90 disabled:opacity-50"
           >
             {loading ? 'Creating account...' : 'Create Free Account'}
           </button>
         </div>
 
-        <p className="text-center text-gray-500 text-sm mt-6">
+        <p className="text-center text-silver text-sm mt-6">
           Already have an account?{' '}
-          <Link href="/auth/login" className="text-brand-600 font-medium hover:underline">Log in</Link>
+          <Link href="/auth/login" className="text-orange font-medium hover:underline">Log in</Link>
         </p>
       </div>
     </main>
