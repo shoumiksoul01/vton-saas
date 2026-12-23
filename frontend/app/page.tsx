@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import HeroRunway from './HeroRunway'
 
 export default function Home() {
   return (
@@ -12,16 +13,7 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="flex flex-col items-center text-center px-8 py-24 bg-gradient-to-b from-indigo-50 to-white">
-        <span className="bg-indigo-100 text-indigo-600 text-sm font-medium px-4 py-1 rounded-full mb-6">AI-Powered Virtual Try-On for Clothing Shops</span>
-        <h1 className="text-5xl font-bold text-gray-900 max-w-3xl mb-6">Let Your Customers Try Before They Buy</h1>
-        <p className="text-xl text-gray-500 max-w-2xl mb-10">Embed our AI virtual try-on widget in your online shop in minutes. Reduce returns, boost confidence, increase sales.</p>
-        <div className="flex gap-4">
-          <Link href="/auth/signup" className="bg-indigo-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-indigo-700">Start Free — No Credit Card</Link>
-          <Link href="/demo" className="border border-gray-300 text-gray-700 px-8 py-4 rounded-xl text-lg font-semibold hover:bg-gray-50">See Live Demo</Link>
-        </div>
-      </section>
+      <HeroRunway />
 
       {/* How It Works */}
       <section className="px-8 py-20 max-w-5xl mx-auto">
