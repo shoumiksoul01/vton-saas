@@ -1,4 +1,6 @@
-from fastapi import FastAPI, HTTPException, Header
+from fastapi import FastAPI, HTTPException, Header, Request
+from fastapi.concurrency import run_in_threadpool
+import time
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import base64
@@ -150,6 +152,47 @@ async def tryon(request: TryOnRequest, x_api_key: str = Header(...)):
     except Exception as e:
         print(f"TRYON ERROR: {repr(e)}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# Public demo: no API key, free model only, rate limited.
+# Counts live in memory, so they reset when the server restarts.
+DEMO_PER_IP_HOURLY = 3
+DEMO_TOTAL_DAILY = 30
+DEMO_MAX_B64_CHARS = 8_000_000  # about 6 MB per image
+demo_hits: list[tuple[float, str]] = []
+
+
+def check_demo_limit(ip: str):
+    now = time.time()
+    demo_hits[:] = [(t, i) for t, i in demo_hits if now - t < 86400]
+    if len(demo_hits) >= DEMO_TOTAL_DAILY:
+        raise HTTPException(status_code=429, detail="The demo has reached today's limit. Please try again tomorrow.")
+    if sum(1 for t, i in demo_hits if i == ip and now - t < 3600) >= DEMO_PER_IP_HOURLY:
+        raise HTTPException(status_code=429, detail="Demo limit reached. Please try again in an hour.")
+    demo_hits.append((now, ip))
+
+
+@app.post("/demo/tryon")
+async def demo_tryon(body: TryOnRequest, request: Request):
+    if max(len(body.person_image), len(body.garment_image)) > DEMO_MAX_B64_CHARS:
+        raise HTTPException(status_code=413, detail="Image is too large. Use one under 6 MB.")
+
+    forwarded = request.headers.get("x-forwarded-for", "")
+    ip = forwarded.split(",")[0].strip() or request.client.host
+    check_demo_limit(ip)
+
+    paths = []
+    try:
+        paths.append(decode_image_to_file(body.person_image))
+        paths.append(decode_image_to_file(body.garment_image))
+        result_image = await run_in_threadpool(call_idm_vton, paths[0], paths[1], body.garment_description[:200])
+        return {"result_image": result_image}
+    except Exception as e:
+        print(f"DEMO TRYON ERROR: {repr(e)}")
+        raise HTTPException(status_code=500, detail="Try-on failed. Please try again.")
+    finally:
+        for path in paths:
+            os.remove(path)
 
 
 @app.post("/auth/signup")

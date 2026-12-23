@@ -32,7 +32,13 @@ export default function Dashboard() {
     router.push('/')
   }
 
-  const embedCode = `<script src="https://ai-virtual-tryon-zeta.vercel.app/widget.js" data-api-key="${apiKey}"></script>`
+  const embedCode = `<script src="https://vton-saas-zeta.vercel.app/widget.js"
+  data-api-key="${apiKey}"
+  data-api-url="https://tryon-saas-backend.onrender.com"></script>`
+
+  const buttonCode = `<button class="tryon-trigger"
+  data-garment-image="YOUR_PRODUCT_IMAGE_URL"
+  data-garment-desc="white cotton shirt">Try it on</button>`
 
   return (
     <main className="min-h-screen bg-gray-50">
@@ -75,11 +81,13 @@ export default function Dashboard() {
         <div className="bg-white rounded-2xl border border-gray-200 p-6 mb-6">
           <h2 className="text-base font-semibold text-gray-900 mb-1">Embed Code</h2>
           <p className="text-xs text-gray-500 mb-3">
-            Paste this script tag into your website's HTML to add the try-on widget.
+            1. Paste this script once, just before the closing body tag of your product pages.
           </p>
-          <div className="bg-gray-900 rounded-lg p-4 text-green-400 text-xs font-mono overflow-x-auto">
-            {embedCode}
-          </div>
+          <div className="bg-gray-900 rounded-lg p-4 text-green-400 text-xs font-mono overflow-x-auto whitespace-pre">{embedCode}</div>
+          <p className="text-xs text-gray-500 mt-4 mb-3">
+            2. Add this button next to each product, with that product&apos;s own image address.
+          </p>
+          <div className="bg-gray-900 rounded-lg p-4 text-green-400 text-xs font-mono overflow-x-auto whitespace-pre">{buttonCode}</div>
         </div>
 
         <div className="bg-white rounded-2xl border border-gray-200 p-6">
@@ -89,9 +97,7 @@ export default function Dashboard() {
               <p className="text-sm text-gray-700">Current plan: <span className="font-semibold text-indigo-600">Starter (Free)</span></p>
               <p className="text-xs text-gray-500 mt-1">50 try-ons per month included</p>
             </div>
-            <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700">
-              Upgrade to Pro
-            </button>
+            <span className="text-sm text-gray-500">Pro coming soon</span>
           </div>
         </div>
       </div>

@@ -1,10 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { tryOn } from '@/lib/api'
-
-const STARTER_API_KEY = 'A38BeJL311uOIyZOPRU1Iz7UPS28diLol5oUgTZ9oW0'
-const PRO_API_KEY = '4R-kurTWbgJ7JipU2z5z_F5m6773wb-mAtAKSpS_328'
+import { demoTryOn } from '@/lib/api'
 
 interface Garment {
   id: string
@@ -44,7 +41,6 @@ export default function DemoPage() {
   const [selectedGarment, setSelectedGarment] = useState<Garment | null>(null)
   const [personFile, setPersonFile] = useState<File | null>(null)
   const [personPreview, setPersonPreview] = useState<string | null>(null)
-  const [quality, setQuality] = useState<'starter' | 'pro'>('starter')
   const [loading, setLoading] = useState(false)
   const [resultImage, setResultImage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -69,11 +65,10 @@ export default function DemoPage() {
     setResultImage(null)
 
     try {
-      const apiKey = quality === 'starter' ? STARTER_API_KEY : PRO_API_KEY
       const personBase64 = await fileToBase64(personFile)
       const garmentBase64 = await imageUrlToBase64(selectedGarment.image)
 
-      const res = await tryOn(apiKey, personBase64, garmentBase64, selectedGarment.description)
+      const res = await demoTryOn(personBase64, garmentBase64, selectedGarment.description)
 
       if (res.result_image) {
         setResultImage(`data:image/png;base64,${res.result_image}`)
@@ -91,7 +86,7 @@ export default function DemoPage() {
     if (!resultImage) return
     const link = document.createElement('a')
     link.href = resultImage
-    link.download = `tryon-result-${quality}.png`
+    link.download = 'tryon-result.png'
     link.click()
   }
 
@@ -104,28 +99,6 @@ export default function DemoPage() {
       </header>
 
       <main className="max-w-5xl mx-auto px-6 py-8">
-        {/* Quality toggle */}
-        <div className="flex justify-center mb-8">
-          <div className="inline-flex bg-white border border-gray-200 rounded-lg p-1">
-            <button
-              onClick={() => setQuality('starter')}
-              className={`px-4 py-2 rounded-md text-sm font-medium ${
-                quality === 'starter' ? 'bg-gray-900 text-white' : 'text-gray-600'
-              }`}
-            >
-              Starter
-            </button>
-            <button
-              onClick={() => setQuality('pro')}
-              className={`px-4 py-2 rounded-md text-sm font-medium ${
-                quality === 'pro' ? 'bg-gray-900 text-white' : 'text-gray-600'
-              }`}
-            >
-              Pro ✨
-            </button>
-          </div>
-        </div>
-
         {/* Step 1: Upload photo */}
         <section className="mb-8">
           <h2 className="text-sm font-semibold text-gray-900 mb-2">1 — Upload your photo</h2>
@@ -176,11 +149,6 @@ export default function DemoPage() {
           <section className="mt-8">
             <div className="flex items-center gap-2 mb-2">
               <h2 className="text-sm font-semibold text-gray-900">Result</h2>
-              <span className={`text-xs px-2 py-1 rounded-full ${
-                quality === 'pro' ? 'bg-purple-100 text-purple-700' : 'bg-gray-100 text-gray-700'
-              }`}>
-                {quality === 'pro' ? 'Pro ✨' : 'Starter'}
-              </span>
             </div>
             <img src={resultImage} alt="result" className="rounded-lg max-w-md w-full" />
             <button

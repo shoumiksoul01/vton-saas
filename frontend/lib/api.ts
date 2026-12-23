@@ -39,6 +39,23 @@ export async function tryOn(
   return res.json()
 }
 
+export async function demoTryOn(
+  personImageBase64: string,
+  garmentImageBase64: string,
+  garmentDescription: string
+) {
+  const res = await fetch(`${API_URL}/demo/tryon`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      person_image: personImageBase64,
+      garment_image: garmentImageBase64,
+      garment_description: garmentDescription
+    })
+  })
+  return res.json()
+}
+
 export async function warmupBackend() {
   try {
     await fetch(`${API_URL}/health`)

@@ -1,7 +1,7 @@
 (function () {
   const scriptTag = document.currentScript;
   const API_KEY = scriptTag.getAttribute('data-api-key');
-  const API_URL = scriptTag.getAttribute('data-api-url') || 'http://localhost:8001';
+  const API_URL = scriptTag.getAttribute('data-api-url') || 'https://tryon-saas-backend.onrender.com';
 
   if (!API_KEY) {
     console.error('TryOn.ai widget: missing data-api-key attribute on script tag.');

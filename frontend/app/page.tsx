@@ -65,13 +65,13 @@ export default function Home() {
             <div className="text-4xl font-bold mb-1">৳2,500<span className="text-lg font-normal">/mo</span></div>
             <p className="text-indigo-200 mb-6">For growing shops that need more</p>
             <ul className="space-y-3 mb-8">
-              {['Unlimited try-ons', 'Premium AI quality', 'No watermark', 'Priority support', 'Advanced analytics'].map((f) => (
+              {['Unlimited try-ons', 'Premium AI quality', 'Priority support'].map((f) => (
                 <li key={f} className="flex items-center gap-2">
                   <span>✓</span>{f}
                 </li>
               ))}
             </ul>
-            <Link href="/auth/signup" className="block text-center bg-white text-indigo-600 px-6 py-3 rounded-xl font-semibold hover:bg-indigo-50">Upgrade to Pro</Link>
+            <span className="block text-center border border-indigo-300 px-6 py-3 rounded-xl font-semibold">Coming soon</span>
           </div>
         </div>
       </section>
