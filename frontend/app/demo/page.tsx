@@ -2,19 +2,16 @@
 
 import { useState } from 'react'
 import { demoTryOn } from '@/lib/api'
-
-interface Garment {
-  id: string
-  name: string
-  image: string
-  description: string
-}
+import GarmentRunway, { type Garment } from './GarmentRunway'
 
 const garments: Garment[] = [
-  { id: 'g1', name: 'Classic White Shirt', image: '/garments/white-shirt.jpg', description: 'a white formal cotton shirt' },
-  { id: 'g2', name: 'Navy Blue Polo', image: '/garments/navy-polo.jpg', description: 'a navy blue polo t-shirt' },
-  { id: 'g3', name: 'Striped Oxford', image: '/garments/striped-oxford.jpg', description: 'a blue and white striped oxford shirt' },
-  { id: 'g4', name: 'Black Crew Neck Tee', image: '/garments/black-tee.jpg', description: 'a plain black crew neck t-shirt' },
+  { id: 'g1', name: 'Classic White Shirt', image: '/garments/white-shirt.jpg', cutout: '/garments/cutouts/white-shirt.webp', description: 'a white formal cotton shirt', word: 'white', color: '#dfe3e8' },
+  { id: 'g2', name: 'Navy Blue Polo', image: '/garments/navy-polo.jpg', cutout: '/garments/cutouts/navy-polo.webp', description: 'a navy blue polo t-shirt', word: 'polo', color: '#d3d9ea' },
+  { id: 'g3', name: 'Striped Oxford', image: '/garments/striped-oxford.jpg', cutout: '/garments/cutouts/striped-oxford.webp', description: 'a blue and white striped oxford shirt', word: 'oxford', color: '#d5e6f3' },
+  { id: 'g4', name: 'Black Crew Neck Tee', image: '/garments/black-tee.jpg', cutout: '/garments/cutouts/black-tee.webp', description: 'a plain black crew neck t-shirt', word: 'tee', color: '#e4e1dc' },
+  { id: 'g5', name: 'Pink Stripe Shirt', image: '/garments/pink-stripe-shirt.jpg', cutout: '/garments/cutouts/pink-stripe-shirt.webp', description: 'a pink and white striped shirt', word: 'stripe', color: '#f1dcdd' },
+  { id: 'g6', name: 'Striped Blue Shirt', image: '/garments/striped-blue-shirt.webp', cutout: '/garments/cutouts/striped-blue-shirt.webp', description: 'a royal blue shirt with white stripes', word: 'blue', color: '#d0dbf2' },
+  { id: 'g7', name: 'Lapel Shirt', image: '/garments/lapel-shirt.jpg', cutout: '/garments/cutouts/lapel-shirt.webp', description: 'a teal blue pinstriped button-down shirt', word: 'lapel', color: '#d4e4e6' },
 ]
 
 function fileToBase64(file: File): Promise<string> {
@@ -38,7 +35,8 @@ async function imageUrlToBase64(url: string): Promise<string> {
 }
 
 export default function DemoPage() {
-  const [selectedGarment, setSelectedGarment] = useState<Garment | null>(null)
+  const [garmentIndex, setGarmentIndex] = useState(0)
+  const selectedGarment = garments[garmentIndex]
   const [personFile, setPersonFile] = useState<File | null>(null)
   const [personPreview, setPersonPreview] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -55,8 +53,8 @@ export default function DemoPage() {
   }
 
   async function handleTryOn() {
-    if (!personFile || !selectedGarment) {
-      setError('Please upload a photo and select a garment.')
+    if (!personFile) {
+      setError('Please upload a photo.')
       return
     }
 
@@ -99,9 +97,23 @@ export default function DemoPage() {
       </header>
 
       <main className="max-w-5xl mx-auto px-6 py-8">
-        {/* Step 1: Upload photo */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-gray-900 mb-2">1 — Upload your photo</h2>
+          <h2 className="text-sm font-semibold text-gray-900 mb-2">1 — Pick a garment</h2>
+          <GarmentRunway
+            garments={garments}
+            index={garmentIndex}
+            disabled={loading}
+            onChange={(next) => {
+              setGarmentIndex(next)
+              setResultImage(null)
+              setError(null)
+            }}
+          />
+        </section>
+
+        {/* Step 2: Upload photo */}
+        <section className="mb-8">
+          <h2 className="text-sm font-semibold text-gray-900 mb-2">2 — Upload your photo</h2>
           <label className="block border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer bg-white text-gray-900">
             <input type="file" accept="image/*" onChange={handlePhotoChange} className="hidden" />
             {personPreview ? (
@@ -110,27 +122,6 @@ export default function DemoPage() {
               <span className="text-gray-500">Click or drag image here</span>
             )}
           </label>
-        </section>
-
-        {/* Step 2: Select garment */}
-        <section className="mb-8">
-          <h2 className="text-sm font-semibold text-gray-900 mb-2">2 — Select a garment</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {garments.map((g) => (
-              <button
-                key={g.id}
-                onClick={() => setSelectedGarment(g)}
-                className={`border rounded-lg overflow-hidden bg-white text-left ${
-                  selectedGarment?.id === g.id ? 'ring-2 ring-gray-900' : 'border-gray-200'
-                }`}
-              >
-                <img src={g.image} alt={g.name} className="w-full h-40 object-cover" />
-                <div className="p-2">
-                  <p className="text-sm font-medium text-gray-900">{g.name}</p>
-                </div>
-              </button>
-            ))}
-          </div>
         </section>
 
         {/* Try on button */}
