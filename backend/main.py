@@ -152,6 +152,9 @@ async def tryon(request: TryOnRequest, x_api_key: str = Header(...)):
     except Exception as e:
         print(f"TRYON ERROR: {repr(e)}")
         raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        os.remove(person_path)
+        os.remove(garment_path)
 
 
 # Public demo: no API key, free model only, rate limited.
