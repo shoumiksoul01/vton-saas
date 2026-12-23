@@ -26,7 +26,7 @@ export default function HeroRunway() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[#ecebe7] text-gray-900"
+      className="relative overflow-hidden bg-beige text-navy-900"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -35,13 +35,13 @@ export default function HeroRunway() {
       <div className="relative mx-auto flex max-w-7xl flex-col lg:block lg:h-[min(640px,calc(100svh-4.5rem))] lg:min-h-[440px]">
         <div className="relative z-20 px-6 pt-12 lg:absolute lg:top-1/2 lg:w-[34%] lg:-translate-y-1/2 lg:pt-0">
           <h1 className="text-4xl font-extrabold uppercase leading-[1.05] tracking-tight sm:text-5xl">
-            <span className="block text-indigo-600">Try it on</span>
+            <span className="block text-navy-600">Try it on</span>
             before you buy it
           </h1>
           <p className="mt-4 max-w-sm text-gray-600">A virtual try-on widget for online clothing shops.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/auth/signup" className="rounded-full bg-gray-900 px-6 py-3 font-semibold text-white">Start free</Link>
-            <Link href="/demo" className="rounded-full border border-gray-900 px-6 py-3 font-semibold">See live demo</Link>
+            <Link href="/auth/signup" className="rounded-full bg-navy-900 px-6 py-3 font-semibold text-white">Start free</Link>
+            <Link href="/demo" className="rounded-full border border-navy-900 px-6 py-3 font-semibold">See live demo</Link>
           </div>
         </div>
 
@@ -73,8 +73,8 @@ export default function HeroRunway() {
             />
           ))}
 
-          <button type="button" aria-label="Previous garment" onClick={() => go(-1)} className="absolute bottom-4 left-4 z-10 h-11 w-11 rounded-full border border-gray-900 bg-white/80 lg:left-[24%]">←</button>
-          <button type="button" aria-label="Next garment" onClick={() => go(1)} className="absolute bottom-4 right-4 z-10 h-11 w-11 rounded-full border border-gray-900 bg-white/80 lg:right-[24%]">→</button>
+          <button type="button" aria-label="Previous garment" onClick={() => go(-1)} className="absolute bottom-4 left-4 z-10 h-11 w-11 rounded-full border border-navy-900 bg-white/80 lg:left-[24%]">←</button>
+          <button type="button" aria-label="Next garment" onClick={() => go(1)} className="absolute bottom-4 right-4 z-10 h-11 w-11 rounded-full border border-navy-900 bg-white/80 lg:right-[24%]">→</button>
         </div>
       </div>
     </section>

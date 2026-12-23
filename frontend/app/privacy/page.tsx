@@ -17,12 +17,12 @@ export default function Privacy() {
   return (
     <main className="min-h-screen bg-white text-gray-800">
       <div className="mx-auto max-w-2xl px-6 py-16">
-        <Link href="/" className="font-bold text-indigo-600">TryOn.ai</Link>
-        <h1 className="mt-8 text-4xl font-bold text-gray-950">Privacy policy</h1>
+        <Link href="/" className="font-bold text-navy-600">TryOn.ai</Link>
+        <h1 className="mt-8 text-4xl font-bold text-navy-950">Privacy policy</h1>
         <p className="mt-2 text-sm text-gray-500">Last updated 24 December 2026</p>
         {sections.map(([title, text]) => (
           <section key={title} className="mt-8">
-            <h2 className="text-xl font-semibold text-gray-950">{title}</h2>
+            <h2 className="text-xl font-semibold text-navy-950">{title}</h2>
             <p className="mt-2 leading-relaxed">{text}</p>
           </section>
         ))}

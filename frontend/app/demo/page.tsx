@@ -103,12 +103,12 @@ export default function DemoPage() {
 
   return (
     <div
-      className="min-h-screen font-sans text-gray-900 transition-colors duration-700 motion-reduce:transition-none"
+      className="min-h-screen font-sans text-navy-900 transition-colors duration-700 motion-reduce:transition-none"
       style={{ backgroundColor: selectedGarment.color }}
     >
       <header className="mx-auto flex max-w-7xl items-baseline justify-between px-6 py-5">
         <h1 className="text-xl font-semibold tracking-tight">Fashion Store BD</h1>
-        <Link href="/" className="text-sm text-gray-600 hover:text-gray-900">Powered by TryOn.ai</Link>
+        <Link href="/" className="text-sm text-gray-600 hover:text-navy-900">Powered by TryOn.ai</Link>
       </header>
 
       <main className="mx-auto grid max-w-7xl gap-6 px-4 pb-10 sm:px-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-center">
@@ -138,7 +138,7 @@ export default function DemoPage() {
                 e.preventDefault()
                 choosePhoto(e.dataTransfer.files[0])
               }}
-              className="flex h-72 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-400/60 bg-white/60 p-3 text-center focus-within:border-gray-900"
+              className="flex h-72 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-400/60 bg-white/60 p-3 text-center focus-within:border-navy-900"
             >
               <input type="file" accept="image/*" disabled={loading} onChange={(e) => choosePhoto(e.target.files?.[0])} className="sr-only" />
               {personPreview ? (
@@ -152,7 +152,7 @@ export default function DemoPage() {
           <button
             onClick={resultImage ? handleDownload : handleTryOn}
             disabled={loading || !personFile}
-            className="mt-4 w-full rounded-full bg-gray-900 py-3.5 font-medium text-white disabled:opacity-40"
+            className="mt-4 w-full rounded-full bg-navy-900 py-3.5 font-medium text-white disabled:opacity-40"
           >
             {loading ? `Creating your look… ${seconds}s` : resultImage ? 'Download' : 'Try it on'}
           </button>
