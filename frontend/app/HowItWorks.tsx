@@ -13,10 +13,10 @@ const steps = [
     text: 'Sign up with your shop name and email. Your API key is ready on the dashboard straight away.',
     visual: (
       <div className={`${card} space-y-3`}>
-        <p className="text-center font-semibold text-navy-900">Welcome to TryOn.ai</p>
+        <p className="text-center font-semibold text-brand-900">Welcome to TryOn.ai</p>
         <div className={line}>My Clothing Shop</div>
         <div className={line}>you@example.com</div>
-        <div className="rounded-full bg-navy-600 py-2 text-center text-sm font-semibold text-white">Create free account</div>
+        <div className="rounded-full bg-brand-600 py-2 text-center text-sm font-semibold text-white">Create free account</div>
       </div>
     ),
   },
@@ -24,7 +24,7 @@ const steps = [
     title: 'Paste the script',
     text: 'Copy the script tag from your dashboard and add it once to your product pages.',
     visual: (
-      <pre className="w-full max-w-xs overflow-hidden rounded-2xl bg-navy-900 p-5 text-xs leading-6 text-navy-200">{`<script
+      <pre className="w-full max-w-xs overflow-hidden rounded-2xl bg-brand-900 p-5 text-xs leading-6 text-brand-200">{`<script
   src=".../widget.js"
   data-api-key="YOUR_KEY"
   data-api-url="...">
@@ -37,8 +37,8 @@ const steps = [
     visual: (
       <div className={`${card} text-center`}>
         <img src="/garments/cutouts/pink-stripe-shirt.webp" alt="" className="mx-auto h-44 object-contain" />
-        <p className="mt-3 text-sm font-semibold text-navy-900">Pink Stripe Shirt</p>
-        <div className="mt-3 rounded-full bg-navy-900 py-2 text-sm font-semibold text-white">Try it on</div>
+        <p className="mt-3 text-sm font-semibold text-brand-900">Pink Stripe Shirt</p>
+        <div className="mt-3 rounded-full bg-brand-900 py-2 text-sm font-semibold text-white">Try it on</div>
       </div>
     ),
   },
@@ -53,7 +53,9 @@ const steps = [
   },
 ]
 
-const panel = 'flex aspect-square w-full items-center justify-center rounded-[2.5rem] bg-beige p-8'
+const panel = 'flex aspect-square w-full items-center justify-center rounded-[2.5rem] p-8'
+// one palette colour per step
+const tones = ['bg-moss', 'bg-tan', 'bg-bone', 'bg-cafe']
 
 export default function HowItWorks() {
   const [active, setActive] = useState(0)
@@ -92,20 +94,21 @@ export default function HowItWorks() {
   }, [])
 
   return (
-    <section className="mx-auto max-w-6xl px-6 py-16">
-      <h2 className="text-center text-4xl font-semibold leading-tight tracking-tight text-navy-950 sm:text-6xl sm:leading-tight">
+    <section className="bg-brand-600 px-6 py-16">
+      <div className="mx-auto max-w-6xl">
+      <h2 className="text-center text-4xl font-semibold leading-tight tracking-tight text-bone sm:text-6xl sm:leading-tight">
         <span className="block">Easy to set up,</span>
-        <span className="block"><span className="rounded-lg bg-beige px-2">simple</span> to use</span>
+        <span className="block"><span className="rounded-lg bg-tan px-2 text-brand-900">simple</span> to use</span>
       </h2>
 
       <div className="mt-8 lg:grid lg:grid-cols-[1fr_1fr_auto] lg:gap-12">
         <ol>
           {steps.map((step, i) => (
             <li key={step.title} data-step={i} ref={(el) => { refs.current[i] = el }} className="flex flex-col justify-center py-8 lg:min-h-[60vh] lg:py-0">
-              <p className="text-base font-semibold text-navy-700">How it works, step {i + 1}</p>
-              <h3 className="mt-3 font-serif text-4xl font-bold leading-tight text-navy-950 sm:text-5xl">{step.title}</h3>
-              <p className="mt-4 max-w-md text-lg leading-relaxed text-gray-800 sm:text-xl">{step.text}</p>
-              <div className={`${panel} mt-6 max-w-md lg:hidden`}>{step.visual}</div>
+              <p className="text-base font-semibold text-tan">How it works, step {i + 1}</p>
+              <h3 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">{step.title}</h3>
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-bone sm:text-xl">{step.text}</p>
+              <div className={`${panel} ${tones[i]} mt-6 max-w-md lg:hidden`}>{step.visual}</div>
             </li>
           ))}
         </ol>
@@ -114,7 +117,7 @@ export default function HowItWorks() {
           <div className="sticky top-[20vh] flex h-[60vh] items-center">
             <div className="relative mx-auto aspect-square w-full max-w-[60vh]">
               {steps.map((step, i) => (
-                <div key={step.title} aria-hidden={i !== active} className={`${panel} absolute inset-0 transition-all duration-700 ease-out motion-reduce:transition-none ${i === active ? 'opacity-100' : 'translate-y-4 opacity-0'}`}>
+                <div key={step.title} aria-hidden={i !== active} className={`${panel} ${tones[i]} absolute inset-0 transition-all duration-700 ease-out motion-reduce:transition-none ${i === active ? 'opacity-100' : 'translate-y-4 opacity-0'}`}>
                   {step.visual}
                 </div>
               ))}
@@ -131,13 +134,14 @@ export default function HowItWorks() {
                 aria-label={`Step ${i + 1}: ${step.title}`}
                 aria-current={i === active ? 'step' : undefined}
                 onClick={() => goTo(i)}
-                className={`h-9 w-9 rounded-full text-base font-semibold transition-colors duration-300 ${i === active ? 'bg-navy-600 text-white' : 'text-gray-800'}`}
+                className={`h-9 w-9 rounded-full text-base font-semibold transition-colors duration-300 ${i === active ? 'bg-tan text-brand-900' : 'text-bone'}`}
               >
                 {i + 1}
               </button>
             ))}
           </div>
         </div>
+      </div>
       </div>
     </section>
   )

@@ -36,7 +36,7 @@ export default function GarmentRunway({ garments, index, disabled, onChange }: P
         if (e.key === 'ArrowLeft') go(index - 1)
         if (e.key === 'ArrowRight') go(index + 1)
       }}
-      className="relative overflow-hidden rounded-3xl select-none text-navy-900 transition-colors duration-700 motion-reduce:transition-none"
+      className="relative overflow-hidden rounded-3xl select-none text-brand-900 transition-colors duration-700 motion-reduce:transition-none"
       style={{ backgroundColor: current.color }}
     >
       <div
@@ -95,7 +95,7 @@ export default function GarmentRunway({ garments, index, disabled, onChange }: P
               aria-pressed={i === index}
               disabled={disabled}
               onClick={() => go(i)}
-              className={`h-10 w-8 rounded border p-0.5 ${i === index ? 'border-navy-900 bg-white/60' : 'border-transparent'}`}
+              className={`h-10 w-8 rounded border p-0.5 ${i === index ? 'border-brand-900 bg-white/60' : 'border-transparent'}`}
             >
               <img src={g.cutout} alt="" className="h-full w-full object-contain" />
             </button>

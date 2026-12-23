@@ -30,10 +30,10 @@ export default function Login() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-navy-50 to-white flex items-center justify-center px-4">
+    <main className="min-h-screen bg-gradient-to-b from-brand-50 to-white flex items-center justify-center px-4">
       <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href="/" className="text-2xl font-bold text-navy-600">TryOn.ai</Link>
+          <Link href="/" className="text-2xl font-bold text-brand-600">TryOn.ai</Link>
           <p className="text-gray-500 mt-2">Welcome back</p>
         </div>
 
@@ -45,7 +45,7 @@ export default function Login() {
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-navy-500 text-navy-900 bg-white"
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-900 bg-white"
             />
           </div>
           <div>
@@ -55,7 +55,7 @@ export default function Login() {
               value={password}
               onChange={e => setPassword(e.target.value)}
               placeholder="Your password"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-navy-500 text-navy-900 bg-white"
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-900 bg-white"
             />
           </div>
 
@@ -64,7 +64,7 @@ export default function Login() {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="w-full bg-navy-600 text-white py-3 rounded-xl font-semibold hover:bg-navy-700 disabled:opacity-50"
+            className="w-full bg-brand-600 text-white py-3 rounded-xl font-semibold hover:bg-brand-700 disabled:opacity-50"
           >
             {loading ? 'Logging in...' : 'Log In'}
           </button>
@@ -72,7 +72,7 @@ export default function Login() {
 
         <p className="text-center text-gray-500 text-sm mt-6">
           Don't have an account?{' '}
-          <Link href="/auth/signup" className="text-navy-600 font-medium hover:underline">Sign up free</Link>
+          <Link href="/auth/signup" className="text-brand-600 font-medium hover:underline">Sign up free</Link>
         </p>
       </div>
     </main>

@@ -8,7 +8,7 @@ const photos = [
 export default function BeforeAfter() {
   return (
     <section className="bg-white px-6 py-20 text-center">
-      <h2 className="text-3xl font-semibold tracking-tight text-navy-950 sm:text-5xl">Before and after</h2>
+      <h2 className="text-3xl font-semibold tracking-tight text-brand-950 sm:text-5xl">Before and after</h2>
       <div className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:gap-6">
         {photos.map((p) => (
           <figure key={p.src}>
@@ -19,7 +19,7 @@ export default function BeforeAfter() {
           </figure>
         ))}
       </div>
-      <Link href="/demo" className="mt-10 inline-block rounded-full bg-navy-600 px-6 py-3 font-semibold text-white hover:bg-navy-700">Try the live demo</Link>
+      <Link href="/demo" className="mt-10 inline-block rounded-full bg-brand-600 px-6 py-3 font-semibold text-white hover:bg-brand-700">Try the live demo</Link>
     </section>
   )
 }

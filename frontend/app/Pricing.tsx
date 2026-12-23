@@ -25,36 +25,36 @@ const button = 'mt-auto block rounded-full px-6 py-3 text-center font-semibold'
 
 export default function Pricing() {
   return (
-    <section className="overflow-hidden bg-beige px-6 py-20">
+    <section className="overflow-hidden bg-bone px-6 py-20">
       <div className="relative mx-auto max-w-3xl">
         {/* the oversized heading sits behind the glass cards */}
-        <h2 className="select-none text-center text-[25vw] font-extrabold leading-none tracking-tighter text-navy-600 md:text-[13rem]">
+        <h2 className="select-none text-center text-[25vw] font-extrabold leading-none tracking-tighter text-brand-600 md:text-[13rem]">
           Pricing
         </h2>
 
         <div className="relative -mt-[9vw] grid gap-4 md:-mt-20 md:grid-cols-2">
           {plans.map((plan) => (
-            <div key={plan.name} className="flex flex-col rounded-3xl border border-white/80 bg-white/30 p-8 shadow-xl shadow-navy-950/10 backdrop-blur-lg">
-              <h3 className="font-semibold text-navy-900">{plan.name} plan</h3>
-              <p className="mt-3 text-5xl font-bold tracking-tight text-navy-950">
+            <div key={plan.name} className="flex flex-col rounded-3xl border border-white/80 bg-white/30 p-8 shadow-xl shadow-brand-950/10 backdrop-blur-lg">
+              <h3 className="font-semibold text-brand-900">{plan.name} plan</h3>
+              <p className="mt-3 text-5xl font-bold tracking-tight text-brand-950">
                 {plan.price}
                 <span className="text-3xl text-gray-600">{plan.per}</span>
               </p>
               <p className="mt-2 text-sm text-gray-700">{plan.note}</p>
 
-              <ul className="my-8 space-y-4 border-t border-navy-900/10 pt-8">
+              <ul className="my-8 space-y-4 border-t border-brand-900/10 pt-8">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-center gap-3 text-sm text-gray-800">
-                    <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-100 text-xs text-navy-700">✓</span>
+                    <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs text-brand-700">✓</span>
                     {f}
                   </li>
                 ))}
               </ul>
 
               {plan.href ? (
-                <Link href={plan.href} className={`${button} bg-navy-600 text-white hover:bg-navy-700`}>{plan.cta}</Link>
+                <Link href={plan.href} className={`${button} bg-brand-600 text-white hover:bg-brand-700`}>{plan.cta}</Link>
               ) : (
-                <span className={`${button} bg-navy-900/10 text-gray-700`}>{plan.cta}</span>
+                <span className={`${button} bg-brand-900/10 text-gray-700`}>{plan.cta}</span>
               )}
             </div>
           ))}

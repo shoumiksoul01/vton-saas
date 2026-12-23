@@ -7,7 +7,7 @@ import GarmentRunway, { type Garment } from './GarmentRunway'
 
 const garments: Garment[] = [
   { id: 'g1', name: 'Classic White Shirt', image: '/garments/white-shirt.jpg', cutout: '/garments/cutouts/white-shirt.webp', description: 'a white formal cotton shirt', word: 'white', color: '#dfe3e8' },
-  { id: 'g2', name: 'Navy Blue Polo', image: '/garments/navy-polo.jpg', cutout: '/garments/cutouts/navy-polo.webp', description: 'a navy blue polo t-shirt', word: 'polo', color: '#d3d9ea' },
+  { id: 'g2', name: 'Navy Blue Polo', image: '/garments/brand-polo.jpg', cutout: '/garments/cutouts/brand-polo.webp', description: 'a navy blue polo t-shirt', word: 'polo', color: '#d3d9ea' },
   { id: 'g3', name: 'Striped Oxford', image: '/garments/striped-oxford.jpg', cutout: '/garments/cutouts/striped-oxford.webp', description: 'a blue and white striped oxford shirt', word: 'oxford', color: '#d5e6f3' },
   { id: 'g4', name: 'Black Crew Neck Tee', image: '/garments/black-tee.jpg', cutout: '/garments/cutouts/black-tee.webp', description: 'a plain black crew neck t-shirt', word: 'tee', color: '#e4e1dc' },
   { id: 'g5', name: 'Pink Stripe Shirt', image: '/garments/pink-stripe-shirt.jpg', cutout: '/garments/cutouts/pink-stripe-shirt.webp', description: 'a pink and white striped shirt', word: 'stripe', color: '#f1dcdd' },
@@ -103,12 +103,12 @@ export default function DemoPage() {
 
   return (
     <div
-      className="min-h-screen font-sans text-navy-900 transition-colors duration-700 motion-reduce:transition-none"
+      className="min-h-screen font-sans text-brand-900 transition-colors duration-700 motion-reduce:transition-none"
       style={{ backgroundColor: selectedGarment.color }}
     >
       <header className="mx-auto flex max-w-7xl items-baseline justify-between px-6 py-5">
         <h1 className="text-xl font-semibold tracking-tight">Fashion Store BD</h1>
-        <Link href="/" className="text-sm text-gray-600 hover:text-navy-900">Powered by TryOn.ai</Link>
+        <Link href="/" className="text-sm text-gray-600 hover:text-brand-900">Powered by TryOn.ai</Link>
       </header>
 
       <main className="mx-auto grid max-w-7xl gap-6 px-4 pb-10 sm:px-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-center">
@@ -138,7 +138,7 @@ export default function DemoPage() {
                 e.preventDefault()
                 choosePhoto(e.dataTransfer.files[0])
               }}
-              className="flex h-72 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-400/60 bg-white/60 p-3 text-center focus-within:border-navy-900"
+              className="flex h-72 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-400/60 bg-white/60 p-3 text-center focus-within:border-brand-900"
             >
               <input type="file" accept="image/*" disabled={loading} onChange={(e) => choosePhoto(e.target.files?.[0])} className="sr-only" />
               {personPreview ? (
@@ -152,7 +152,7 @@ export default function DemoPage() {
           <button
             onClick={resultImage ? handleDownload : handleTryOn}
             disabled={loading || !personFile}
-            className="mt-4 w-full rounded-full bg-navy-900 py-3.5 font-medium text-white disabled:opacity-40"
+            className="mt-4 w-full rounded-full bg-brand-900 py-3.5 font-medium text-white disabled:opacity-40"
           >
             {loading ? `Creating your look… ${seconds}s` : resultImage ? 'Download' : 'Try it on'}
           </button>
