@@ -93,8 +93,9 @@ export default function HowItWorks() {
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-16">
-      <h2 className="mx-auto max-w-2xl text-center text-4xl font-semibold tracking-tight text-gray-950 sm:text-6xl">
-        Easy to set up, <span className="rounded-lg bg-indigo-100 px-2">simple</span> to use
+      <h2 className="text-center text-4xl font-semibold leading-tight tracking-tight text-gray-950 sm:text-6xl sm:leading-tight">
+        <span className="block">Easy to set up,</span>
+        <span className="block"><span className="rounded-lg bg-indigo-100 px-2">simple</span> to use</span>
       </h2>
 
       <div className="mt-8 lg:grid lg:grid-cols-[1fr_1fr_auto] lg:gap-12">

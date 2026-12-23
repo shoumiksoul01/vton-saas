@@ -32,7 +32,7 @@ export default function HeroRunway() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="relative mx-auto flex max-w-7xl flex-col lg:block lg:h-[640px]">
+      <div className="relative mx-auto flex max-w-7xl flex-col lg:block lg:h-[min(640px,calc(100svh-4.5rem))] lg:min-h-[440px]">
         <div className="relative z-20 px-6 pt-12 lg:absolute lg:top-1/2 lg:w-[34%] lg:-translate-y-1/2 lg:pt-0">
           <h1 className="text-4xl font-extrabold uppercase leading-[1.05] tracking-tight sm:text-5xl">
             <span className="block text-indigo-600">Try it on</span>
