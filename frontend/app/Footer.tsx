@@ -5,7 +5,7 @@ const link = 'transition-all hover:translate-x-1 hover:text-orange motion-reduce
 export default function Footer() {
   return (
     <footer className="glow border-t border-white/10 bg-ink px-6 py-12 text-sm text-silver">
-      <div className="glass mx-auto grid max-w-5xl gap-8 rounded-3xl p-8 sm:grid-cols-3">
+      <div className="reveal glass mx-auto grid max-w-5xl gap-8 rounded-3xl p-8 sm:grid-cols-3">
         <div>
           <p className="text-lg font-bold text-white">TryOn.ai</p>
           <p className="mt-2">Built for clothing shops in Bangladesh.</p>

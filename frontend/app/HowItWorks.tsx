@@ -65,7 +65,7 @@ export default function HowItWorks() {
   useEffect(() => {
     // eased wheel scrolling, left off for people who prefer reduced motion
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lenis = new Lenis({ autoRaf: true, lerp: 0.09 })
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.09, anchors: true })
     lenisRef.current = lenis
     return () => {
       lenis.destroy()
@@ -94,9 +94,9 @@ export default function HowItWorks() {
   }, [])
 
   return (
-    <section className="glow bg-bark px-6 py-16">
+    <section id="how-it-works" className="scroll-mt-16 glow bg-bark px-6 py-16">
       <div className="mx-auto max-w-6xl">
-      <h2 className="text-center text-4xl font-semibold leading-tight tracking-tight text-orange sm:text-6xl sm:leading-tight">
+      <h2 className="reveal text-center text-4xl font-semibold leading-tight tracking-tight text-orange sm:text-6xl sm:leading-tight">
         <span className="block">Easy to set up,</span>
         <span className="block"><span className="rounded-lg bg-orange px-2 text-ink">simple</span> to use</span>
       </h2>

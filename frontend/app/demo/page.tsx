@@ -35,6 +35,14 @@ async function imageUrlToBase64(url: string): Promise<string> {
   })
 }
 
+// messages follow elapsed time only: the server does not report progress
+function statusMessage(seconds: number) {
+  if (seconds < 8) return 'Sending your photo…'
+  if (seconds < 45) return 'Waiting for the AI to fit the garment…'
+  if (seconds < 120) return 'Still working. Keep this page open.'
+  return 'This is taking longer than usual. The server may be busy.'
+}
+
 export default function DemoPage() {
   const [garmentIndex, setGarmentIndex] = useState(0)
   const selectedGarment = garments[garmentIndex]
@@ -129,7 +137,15 @@ export default function DemoPage() {
             Use a front-facing, well-lit photo showing your upper body. It is sent to a third-party AI model to make the preview.
           </p>
 
-          {resultImage ? (
+          {loading && personPreview ? (
+            <div className="relative flex h-72 items-center justify-center overflow-hidden rounded-2xl bg-white/5 p-3">
+              <img src={personPreview} alt="Your photo, being processed" className="max-h-full rounded-xl opacity-70" />
+              <span aria-hidden className="scan pointer-events-none absolute inset-x-0 h-1/4" />
+              <span aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 overflow-hidden bg-white/10">
+                <span className="progress-bar block h-full w-1/3 bg-orange" />
+              </span>
+            </div>
+          ) : resultImage ? (
             <img src={resultImage} alt={`You wearing the ${selectedGarment.name}`} className="mx-auto max-h-[420px] rounded-2xl" />
           ) : (
             <label
@@ -160,7 +176,7 @@ export default function DemoPage() {
             <button onClick={() => setResultImage(null)} className="mt-2 w-full py-2 text-sm underline">Use a different photo</button>
           )}
 
-          {loading && <p role="status" className="mt-3 text-center text-sm text-silver">This can take up to 2 minutes. Keep this page open.</p>}
+          {loading && <p role="status" className="mt-3 text-center text-sm text-silver">{statusMessage(seconds)}</p>}
           {error && <p role="alert" className="mt-3 text-sm text-red-400">{error}</p>}
         </section>
       </main>

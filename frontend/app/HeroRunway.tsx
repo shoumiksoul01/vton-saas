@@ -68,7 +68,7 @@ export default function HeroRunway() {
               src={item.look}
               alt={i === index ? `Model wearing the ${item.name}` : ''}
               aria-hidden={i !== index}
-              className={`absolute left-1/2 -translate-x-1/2 object-contain drop-shadow-xl transition-opacity duration-700 motion-reduce:transition-none bottom-0 h-[96%] object-bottom ${i === index ? 'opacity-100' : 'opacity-0'}`}
+              className={`absolute left-1/2 -translate-x-1/2 fade-legs object-contain drop-shadow-xl transition-opacity duration-700 motion-reduce:transition-none bottom-0 h-[96%] object-bottom ${i === index ? 'opacity-100' : 'opacity-0'}`}
               style={{ maxWidth: 'none' }}
             />
           ))}
