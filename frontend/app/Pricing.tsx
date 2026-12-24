@@ -28,7 +28,7 @@ export default function Pricing() {
     <section id="pricing" className="scroll-mt-16 overflow-hidden bg-[radial-gradient(ellipse_at_100%_40%,#8a3a1a,#453027_35%,#161316_75%)] px-6 py-20">
       <div className="relative mx-auto max-w-3xl">
         {/* the oversized heading sits behind the glass cards */}
-        <h2 className="select-none text-center text-[25vw] font-extrabold leading-none tracking-tighter text-orange md:text-[13rem]">
+        <h2 className="select-none text-center display text-[31vw] leading-none text-orange md:text-[16rem]">
           Pricing
         </h2>
 

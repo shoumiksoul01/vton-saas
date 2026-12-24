@@ -48,7 +48,7 @@ export default function GarmentRunway({ garments, index, disabled, onChange }: P
         }}
         onPointerCancel={() => { startX.current = null }}
       >
-        <span aria-hidden className="absolute inset-x-0 top-2 text-center leading-none text-8xl sm:text-[12rem] font-bold tracking-tighter opacity-10">
+        <span aria-hidden className="absolute inset-x-0 top-2 text-center leading-none display text-[7rem] sm:text-[15rem] opacity-10">
           {current.word}
         </span>
 

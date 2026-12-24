@@ -33,7 +33,7 @@ export default function Faq() {
   return (
     <section id="faq" className="glow scroll-mt-16 bg-ink px-6 py-20">
       <div className="mx-auto max-w-2xl">
-        <h2 className="reveal text-center text-3xl font-semibold tracking-tight text-white sm:text-5xl">Questions from shop owners</h2>
+        <h2 className="reveal display text-center text-4xl text-white sm:text-6xl">Questions from shop owners</h2>
         <div className="mt-10 space-y-3">
           {faqs.map((f) => (
             <details key={f.q} className="glass group rounded-2xl">

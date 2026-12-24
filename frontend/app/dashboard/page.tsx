@@ -56,7 +56,7 @@ export default function Dashboard() {
       </nav>
 
       <div className="max-w-3xl mx-auto px-4 py-10">
-        <h1 className="text-2xl font-bold text-white mb-1">Dashboard</h1>
+        <h1 className="display text-4xl text-white mb-1">Dashboard</h1>
         <p className="text-silver text-sm mb-8">Manage your TryOn.ai integration</p>
 
         <div className="glass rounded-2xl p-6 mb-6">

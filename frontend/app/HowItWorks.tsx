@@ -96,7 +96,7 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-16 glow bg-bark px-6 py-16">
       <div className="mx-auto max-w-6xl">
-      <h2 className="reveal text-center text-4xl font-semibold leading-tight tracking-tight text-orange sm:text-6xl sm:leading-tight">
+      <h2 className="reveal display text-center text-5xl leading-tight text-orange sm:text-7xl sm:leading-tight">
         <span className="block">Easy to set up,</span>
         <span className="block"><span className="rounded-lg bg-orange px-2 text-ink">simple</span> to use</span>
       </h2>
@@ -106,7 +106,7 @@ export default function HowItWorks() {
           {steps.map((step, i) => (
             <li key={step.title} data-step={i} ref={(el) => { refs.current[i] = el }} className="flex flex-col justify-center py-8 lg:min-h-[60vh] lg:py-0">
               <p className="text-base font-semibold text-orange">How it works, step {i + 1}</p>
-              <h3 className="mt-3 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">{step.title}</h3>
+              <h3 className="display mt-3 text-4xl leading-tight text-white sm:text-6xl">{step.title}</h3>
               <p className="mt-4 max-w-md text-lg leading-relaxed text-silver sm:text-xl">{step.text}</p>
               <div className={`${panel} ${tones[i]} mt-6 max-w-md lg:hidden`}>{step.visual}</div>
             </li>

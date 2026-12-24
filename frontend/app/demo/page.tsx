@@ -145,7 +145,7 @@ export default function DemoPage() {
         />
 
         <section aria-label="Your try-on" className="glass rounded-3xl p-5 sm:p-6">
-          <h2 className="text-2xl font-semibold tracking-tight">{resultImage ? 'Here’s your look' : 'See it on you'}</h2>
+          <h2 className="display text-3xl">{resultImage ? 'Here’s your look' : 'See it on you'}</h2>
           <p className="mt-1 mb-4 text-sm text-silver">
             Your photo is sent to a third-party AI model to make the preview.
           </p>

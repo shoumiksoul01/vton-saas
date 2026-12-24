@@ -23,7 +23,7 @@ export default function Home() {
       <Faq />
 
       <section className="bg-orange px-6 py-16 text-center text-ink">
-        <h2 className="reveal text-3xl font-bold tracking-tight sm:text-5xl">Add try-on to your shop</h2>
+        <h2 className="reveal display text-4xl sm:text-7xl">Add try-on to your shop</h2>
         <p className="mx-auto mt-4 max-w-md text-lg font-semibold text-ink">Start free with 50 try-ons per month.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/auth/signup" className="btn rounded-full bg-ink px-6 py-3 font-semibold text-white">Get started free</Link>

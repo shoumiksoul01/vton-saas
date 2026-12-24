@@ -34,7 +34,7 @@ export default function HeroRunway() {
     >
       <div className="relative mx-auto flex max-w-7xl flex-col lg:block lg:h-[min(640px,calc(100svh-4.5rem))] lg:min-h-[440px]">
         <div className="relative z-20 px-6 pt-12 lg:absolute lg:top-1/2 lg:w-[34%] lg:-translate-y-1/2 lg:pt-0">
-          <h1 className="text-[2rem] min-[420px]:text-4xl font-extrabold uppercase leading-[1.05] tracking-tight sm:text-5xl">
+          <h1 className="display text-[2.5rem] min-[420px]:text-5xl leading-[1.05] sm:text-7xl">
             <span className="block text-orange">Try it on</span>
             before you buy it
           </h1>
