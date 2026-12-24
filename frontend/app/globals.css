@@ -69,3 +69,9 @@ body {
   .btn { transition: none; }
   .btn:hover:not(:disabled), .btn:active:not(:disabled) { translate: none; scale: none; }
 }
+
+/* heavy blur is slow to scroll on cheaper phones */
+@media (max-width: 767px) {
+  .glass { backdrop-filter: blur(6px); }
+  [class*="backdrop-blur"] { --tw-backdrop-blur: blur(6px); }
+}
