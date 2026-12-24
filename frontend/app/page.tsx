@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import HeroRunway from './HeroRunway'
+import FittingRoomHero from './FittingRoomHero'
 import HowItWorks from './HowItWorks'
 import Pricing from './Pricing'
 import BeforeAfter from './BeforeAfter'
@@ -13,7 +13,7 @@ export default function Home() {
     <main className="min-h-screen bg-ink text-white">
       <Nav />
 
-      <HeroRunway />
+      <FittingRoomHero />
 
       <BeforeAfter />
 
