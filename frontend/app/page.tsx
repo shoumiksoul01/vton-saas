@@ -5,6 +5,7 @@ import Pricing from './Pricing'
 import BeforeAfter from './BeforeAfter'
 import Footer from './Footer'
 import Nav from './Nav'
+import Faq from './Faq'
 
 export default function Home() {
   return (
@@ -18,6 +19,8 @@ export default function Home() {
       <HowItWorks />
 
       <Pricing />
+
+      <Faq />
 
       <section className="bg-orange px-6 py-16 text-center text-ink">
         <h2 className="reveal text-3xl font-bold tracking-tight sm:text-5xl">Add try-on to your shop</h2>

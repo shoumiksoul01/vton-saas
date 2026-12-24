@@ -11,6 +11,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 export const metadata: Metadata = {
+  metadataBase: new URL("https://vton-saas-zeta.vercel.app"),
+  openGraph: { type: "website", siteName: "TryOn.ai", url: "/" },
+  twitter: { card: "summary_large_image" },
   title: "TryOn.ai — AI Virtual Try-On for Fashion E-commerce",
   description: "AI-powered virtual try-on widget for fashion e-commerce. Let customers try before they buy.",
 };

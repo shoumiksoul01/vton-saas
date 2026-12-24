@@ -8,41 +8,60 @@
     return;
   }
 
+  // light is the default; shops opt in with data-theme="dark"
+  const THEME = scriptTag.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
   const style = document.createElement('style');
   style.textContent = `
     .tryon-modal-overlay {
+      --t-bg: #fff; --t-text: #161316; --t-muted: #666; --t-line: #ddd; --t-soft: #f6f5f4;
+      --t-btn: #161316; --t-btn-text: #fff; --t-accent: #ff6d29;
       position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       z-index: 999999; display: flex; align-items: center; justify-content: center;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
-    .tryon-modal {
-      background: #fff; border-radius: 12px; width: 90%; max-width: 420px;
-      max-height: 90vh; overflow-y: auto; padding: 24px; position: relative;
+    .tryon-modal-overlay.tryon-dark {
+      --t-bg: rgba(22,19,22,0.92); --t-text: #fff; --t-muted: #bababa; --t-line: rgba(255,255,255,0.16);
+      --t-soft: #453027; --t-btn: #ff6d29; --t-btn-text: #161316;
     }
-    .tryon-modal h3 { margin: 0 0 16px; font-size: 18px; color: #111; }
+    .tryon-modal {
+      background: var(--t-bg); color: var(--t-text); border: 1px solid var(--t-line); border-radius: 24px;
+      width: 90%; max-width: 420px; max-height: 90vh; overflow-y: auto; padding: 24px;
+      position: relative; box-sizing: border-box; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .tryon-modal h3 { margin: 0 0 16px; font-size: 18px; color: var(--t-text); }
     .tryon-close {
       position: absolute; top: 16px; right: 16px; background: none; border: none;
-      font-size: 20px; cursor: pointer; color: #666;
+      font-size: 22px; cursor: pointer; color: var(--t-muted);
     }
     .tryon-upload-box {
-      border: 2px dashed #ccc; border-radius: 8px; padding: 24px; text-align: center;
-      cursor: pointer; margin-bottom: 16px; color: #666; font-size: 14px;
+      border: 2px dashed var(--t-line); border-radius: 16px; padding: 24px; text-align: center;
+      cursor: pointer; margin-bottom: 16px; color: var(--t-muted); font-size: 14px;
     }
-    .tryon-upload-box img { max-width: 100%; max-height: 200px; border-radius: 6px; }
+    .tryon-upload-box:hover { border-color: var(--t-accent); }
+    .tryon-upload-box img { max-width: 100%; max-height: 200px; border-radius: 10px; }
     .tryon-btn {
-      width: 100%; background: #111; color: #fff; border: none; padding: 12px;
-      border-radius: 8px; font-size: 15px; cursor: pointer; font-weight: 500;
+      width: 100%; background: var(--t-btn); color: var(--t-btn-text); border: none; padding: 13px;
+      border-radius: 999px; font-size: 15px; cursor: pointer; font-weight: 600;
+      transition: transform 0.2s, filter 0.2s;
     }
+    .tryon-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.15); }
+    .tryon-btn:active:not(:disabled) { transform: scale(0.97); }
     .tryon-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .tryon-result img {
-      width: 100%; border-radius: 8px; margin-top: 16px;
-    }
-    .tryon-error { color: #d33; font-size: 13px; margin-top: 8px; }
+    .tryon-modal button:focus-visible, .tryon-download:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 3px; }
+    .tryon-result img { width: 100%; border-radius: 16px; margin-top: 16px; }
+    .tryon-palette { margin-top: 16px; padding: 14px; background: var(--t-soft); border-radius: 16px; text-align: center; }
+    .tryon-palette-title { font-size: 12px; font-weight: 600; color: var(--t-text); margin-bottom: 4px; }
+    .tryon-palette-sub, .tryon-swatch-name { font-size: 11px; color: var(--t-muted); }
+    .tryon-palette-sub { margin-bottom: 12px; }
+    .tryon-error { color: #f05252; font-size: 13px; margin-top: 8px; }
     .tryon-download {
-      display: block; text-align: center; margin-top: 12px; background: #fff;
-      border: 1px solid #ccc; padding: 10px; border-radius: 8px; color: #111;
+      display: block; text-align: center; margin-top: 12px; background: transparent;
+      border: 1px solid var(--t-line); padding: 11px; border-radius: 999px; color: var(--t-text);
       text-decoration: none; font-size: 14px;
     }
+    @media (prefers-reduced-motion: reduce) { .tryon-btn { transition: none; transform: none !important; } }
   `;
   document.head.appendChild(style);
 
@@ -71,7 +90,7 @@
 
   function openModal(garmentImage, garmentDesc) {
     const overlay = document.createElement('div');
-    overlay.className = 'tryon-modal-overlay';
+    overlay.className = `tryon-modal-overlay tryon-${THEME}`;
 
     overlay.innerHTML = `
       <div class="tryon-modal">
@@ -149,13 +168,13 @@
             const swatches = st.suggested_palette.map(c =>
               `<div style="text-align:center">
                 <div style="width:36px;height:36px;border-radius:50%;background:${c.hex};margin:0 auto 4px;border:1px solid #ddd"></div>
-                <div style="font-size:10px;color:#666">${c.name}</div>
+                <div class="tryon-swatch-name">${c.name}</div>
               </div>`
             ).join('');
             swatchesHTML = `
-              <div style="margin-top:16px;padding:14px;background:#f9f9f9;border-radius:8px">
-                <div style="font-size:12px;font-weight:600;color:#111;margin-bottom:4px">🎨 Colors that complement your tone</div>
-                <div style="font-size:11px;color:#888;margin-bottom:12px">Season: ${st.season} · Undertone: ${st.undertone}</div>
+              <div class="tryon-palette">
+                <div class="tryon-palette-title">🎨 Colors that complement your tone</div>
+                <div class="tryon-palette-sub">Season: ${st.season} · Undertone: ${st.undertone}</div>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${swatches}</div>
               </div>
             `;
