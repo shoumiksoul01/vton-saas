@@ -64,6 +64,10 @@ def decode_base64_image(b64_string: str) -> np.ndarray:
     img_bytes = base64.b64decode(b64_string)
     img_array = np.frombuffer(img_bytes, dtype=np.uint8)
     img = cv2.imdecode(img_array, cv2.IMREAD_COLOR)
+    # A small copy is enough for skin tone and keeps memory low
+    if img is not None and max(img.shape[:2]) > 512:
+        scale = 512 / max(img.shape[:2])
+        img = cv2.resize(img, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
     return img
 
 

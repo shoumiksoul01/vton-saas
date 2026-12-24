@@ -40,7 +40,10 @@ class TryOnRequest(BaseModel):
 
 def decode_image_to_file(base64_str: str, suffix: str = ".png") -> str:
     image_data = base64.b64decode(base64_str)
-    image = Image.open(io.BytesIO(image_data)).convert("RGB")
+    image = Image.open(io.BytesIO(image_data))
+    # Shrink large phone photos to save memory (the model works at about 768x1024)
+    image.thumbnail((1536, 1536))
+    image = image.convert("RGB")
     tmp = tempfile.NamedTemporaryFile(delete=False, suffix=suffix)
     image.save(tmp.name, format="PNG")
     return tmp.name

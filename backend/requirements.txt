@@ -52,4 +52,4 @@ watchfiles==1.2.0
 websockets==15.0.1
 yarl==1.24.2
 scikit-learn
-opencv-python
+opencv-python-headless
