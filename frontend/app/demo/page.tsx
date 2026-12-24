@@ -6,13 +6,13 @@ import { demoTryOn } from '@/lib/api'
 import GarmentRunway, { type Garment } from './GarmentRunway'
 
 const garments: Garment[] = [
-  { id: 'g1', name: 'Classic White Shirt', image: '/garments/white-shirt.jpg', cutout: '/garments/cutouts/white-shirt.webp', description: 'a white formal cotton shirt', word: 'white', color: '#453027' },
-  { id: 'g2', name: 'Navy Blue Polo', image: '/garments/navy-polo.jpg', cutout: '/garments/cutouts/navy-polo.webp', description: 'a navy blue polo t-shirt', word: 'polo', color: '#453027' },
-  { id: 'g3', name: 'Striped Oxford', image: '/garments/striped-oxford.jpg', cutout: '/garments/cutouts/striped-oxford.webp', description: 'a blue and white striped oxford shirt', word: 'oxford', color: '#453027' },
-  { id: 'g4', name: 'Black Crew Neck Tee', image: '/garments/black-tee.jpg', cutout: '/garments/cutouts/black-tee.webp', description: 'a plain black crew neck t-shirt', word: 'tee', color: '#453027' },
-  { id: 'g5', name: 'Pink Stripe Shirt', image: '/garments/pink-stripe-shirt.jpg', cutout: '/garments/cutouts/pink-stripe-shirt.webp', description: 'a pink and white striped shirt', word: 'stripe', color: '#453027' },
-  { id: 'g6', name: 'Striped Blue Shirt', image: '/garments/striped-blue-shirt.webp', cutout: '/garments/cutouts/striped-blue-shirt.webp', description: 'a royal blue shirt with white stripes', word: 'blue', color: '#453027' },
-  { id: 'g7', name: 'Lapel Shirt', image: '/garments/lapel-shirt.jpg', cutout: '/garments/cutouts/lapel-shirt.webp', description: 'a teal blue pinstriped button-down shirt', word: 'lapel', color: '#453027' },
+  { id: 'g1', name: 'Classic White Shirt', image: '/garments/white-shirt.jpg', cutout: '/garments/cutouts/white-shirt.webp', description: 'a white formal cotton shirt', word: 'white' },
+  { id: 'g2', name: 'Navy Blue Polo', image: '/garments/navy-polo.jpg', cutout: '/garments/cutouts/navy-polo.webp', description: 'a navy blue polo t-shirt', word: 'polo' },
+  { id: 'g3', name: 'Striped Oxford', image: '/garments/striped-oxford.jpg', cutout: '/garments/cutouts/striped-oxford.webp', description: 'a blue and white striped oxford shirt', word: 'oxford' },
+  { id: 'g4', name: 'Black Crew Neck Tee', image: '/garments/black-tee.jpg', cutout: '/garments/cutouts/black-tee.webp', description: 'a plain black crew neck t-shirt', word: 'tee' },
+  { id: 'g5', name: 'Pink Stripe Shirt', image: '/garments/pink-stripe-shirt.jpg', cutout: '/garments/cutouts/pink-stripe-shirt.webp', description: 'a pink and white striped shirt', word: 'stripe' },
+  { id: 'g6', name: 'Striped Blue Shirt', image: '/garments/striped-blue-shirt.webp', cutout: '/garments/cutouts/striped-blue-shirt.webp', description: 'a royal blue shirt with white stripes', word: 'blue' },
+  { id: 'g7', name: 'Lapel Shirt', image: '/garments/lapel-shirt.jpg', cutout: '/garments/cutouts/lapel-shirt.webp', description: 'a teal blue pinstriped button-down shirt', word: 'lapel' },
 ]
 
 function fileToBase64(file: File): Promise<string> {
@@ -51,6 +51,7 @@ export default function DemoPage() {
   const [loading, setLoading] = useState(false)
   const [resultImage, setResultImage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [showBefore, setShowBefore] = useState(false)
 
   const [seconds, setSeconds] = useState(0)
 
@@ -72,6 +73,18 @@ export default function DemoPage() {
     setError(null)
   }
 
+  async function useSamplePhoto() {
+    setError(null)
+    try {
+      const res = await fetch('/looks/original.webp')
+      if (!res.ok) throw new Error()
+      const blob = await res.blob()
+      choosePhoto(new File([blob], 'sample.webp', { type: 'image/webp' }))
+    } catch {
+      setError('The sample photo could not be loaded. Please try again.')
+    }
+  }
+
   async function handleTryOn() {
     if (!personFile) {
       setError('Please upload a photo.')
@@ -82,6 +95,7 @@ export default function DemoPage() {
     setLoading(true)
     setError(null)
     setResultImage(null)
+    setShowBefore(false)
 
     try {
       const personBase64 = await fileToBase64(personFile)
@@ -109,17 +123,16 @@ export default function DemoPage() {
     link.click()
   }
 
+  const disabledLook = !personFile && !resultImage
+
   return (
-    <div
-      className="min-h-screen font-sans text-white transition-colors duration-700 motion-reduce:transition-none"
-      style={{ backgroundColor: selectedGarment.color }}
-    >
-      <header className="mx-auto flex max-w-7xl items-baseline justify-between px-6 py-5">
+    <div className="glow flex min-h-screen flex-col bg-ink font-sans text-white">
+      <header className="mx-auto flex w-full max-w-7xl items-baseline justify-between px-6 py-5">
         <h1 className="text-xl font-semibold tracking-tight">Fashion Store BD</h1>
-        <Link href="/" className="text-sm text-silver hover:text-white">Powered by TryOn.ai</Link>
+        <Link href="/" className="text-sm text-silver hover:text-orange">Powered by TryOn.ai</Link>
       </header>
 
-      <main className="mx-auto grid max-w-7xl gap-6 px-4 pb-10 sm:px-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-center">
+      <main className="mx-auto grid w-full max-w-7xl flex-1 content-center gap-6 px-4 pb-10 sm:px-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-center">
         <GarmentRunway
           garments={garments}
           index={garmentIndex}
@@ -134,11 +147,11 @@ export default function DemoPage() {
         <section aria-label="Your try-on" className="glass rounded-3xl p-5 sm:p-6">
           <h2 className="text-2xl font-semibold tracking-tight">{resultImage ? 'Here’s your look' : 'See it on you'}</h2>
           <p className="mt-1 mb-4 text-sm text-silver">
-            Use a front-facing, well-lit photo showing your upper body. It is sent to a third-party AI model to make the preview.
+            Your photo is sent to a third-party AI model to make the preview.
           </p>
 
           {loading && personPreview ? (
-            <div className="relative flex h-72 items-center justify-center overflow-hidden rounded-2xl bg-white/5 p-3">
+            <div className="relative flex h-80 items-center justify-center overflow-hidden rounded-2xl bg-white/5 p-3">
               <img src={personPreview} alt="Your photo, being processed" className="max-h-full rounded-xl opacity-70" />
               <span aria-hidden className="scan pointer-events-none absolute inset-x-0 h-1/4" />
               <span aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 overflow-hidden bg-white/10">
@@ -146,7 +159,26 @@ export default function DemoPage() {
               </span>
             </div>
           ) : resultImage ? (
-            <img src={resultImage} alt={`You wearing the ${selectedGarment.name}`} className="mx-auto max-h-[420px] rounded-2xl" />
+            <>
+              <div role="group" aria-label="Compare" className="mb-3 flex justify-center gap-1">
+                {[true, false].map((before) => (
+                  <button
+                    key={String(before)}
+                    type="button"
+                    aria-pressed={showBefore === before}
+                    onClick={() => setShowBefore(before)}
+                    className={`btn rounded-full px-5 py-1.5 text-sm font-semibold ${showBefore === before ? 'bg-orange text-ink' : 'glass text-silver'}`}
+                  >
+                    {before ? 'Before' : 'After'}
+                  </button>
+                ))}
+              </div>
+              <img
+                src={showBefore && personPreview ? personPreview : resultImage}
+                alt={showBefore ? 'Your original photo' : `You wearing the ${selectedGarment.name}`}
+                className="mx-auto h-[420px] w-full rounded-2xl object-contain"
+              />
+            </>
           ) : (
             <label
               onDragOver={(e) => e.preventDefault()}
@@ -154,26 +186,64 @@ export default function DemoPage() {
                 e.preventDefault()
                 choosePhoto(e.dataTransfer.files[0])
               }}
-              className="flex h-72 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-white/15 bg-white/5 p-3 text-center focus-within:border-white/40"
+              className="flex h-80 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-white/15 bg-white/5 p-3 text-center hover:border-orange focus-within:border-orange"
             >
               <input type="file" accept="image/*" disabled={loading} onChange={(e) => choosePhoto(e.target.files?.[0])} className="sr-only" />
               {personPreview ? (
                 <img src={personPreview} alt="Your photo" className="max-h-full rounded-xl" />
               ) : (
-                <span className="text-silver">Drop your photo here, or click to choose</span>
+                <>
+                  <svg aria-hidden width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-orange">
+                    <path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
+                  </svg>
+                  <span className="mt-3 font-medium">Drop your photo here, or click to choose</span>
+                  <span className="mt-4 space-y-1 text-sm text-silver">
+                    <span className="block">Face the camera</span>
+                    <span className="block">Use good light</span>
+                    <span className="block">Keep your upper body visible</span>
+                  </span>
+                </>
               )}
             </label>
           )}
 
+          {!resultImage && !loading && (
+            <button type="button" onClick={useSamplePhoto} className="btn glass mt-3 w-full rounded-full py-2.5 text-sm font-medium">
+              Use a sample photo
+            </button>
+          )}
+
           <button
             onClick={resultImage ? handleDownload : handleTryOn}
-            disabled={loading || !personFile}
-            className="btn btn-shine mt-4 w-full rounded-full bg-orange py-3.5 font-medium text-ink disabled:opacity-40"
+            disabled={loading || disabledLook}
+            className={`btn mt-3 w-full rounded-full py-3.5 font-medium ${disabledLook || loading ? 'glass text-silver' : 'btn-shine bg-orange text-ink'}`}
           >
-            {loading ? `Creating your look… ${seconds}s` : resultImage ? 'Download' : 'Try it on'}
+            {loading ? `Creating your look… ${seconds}s` : resultImage ? 'Download' : personFile ? 'Try it on' : 'Upload a photo first'}
           </button>
           {resultImage && (
-            <button onClick={() => setResultImage(null)} className="mt-2 w-full py-2 text-sm underline">Use a different photo</button>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setGarmentIndex((garmentIndex + 1) % garments.length)
+                  setResultImage(null)
+                }}
+                className="btn glass rounded-full py-2.5 text-sm font-medium"
+              >
+                Try another shirt
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setResultImage(null)
+                  setPersonFile(null)
+                  setPersonPreview(null)
+                }}
+                className="btn glass rounded-full py-2.5 text-sm font-medium"
+              >
+                Change photo
+              </button>
+            </div>
           )}
 
           {loading && <p role="status" className="mt-3 text-center text-sm text-silver">{statusMessage(seconds)}</p>}

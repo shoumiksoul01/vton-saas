@@ -9,7 +9,6 @@ export interface Garment {
   cutout: string // transparent version, shown on the runway
   description: string
   word: string
-  color: string
 }
 
 interface Props {
@@ -36,11 +35,10 @@ export default function GarmentRunway({ garments, index, disabled, onChange }: P
         if (e.key === 'ArrowLeft') go(index - 1)
         if (e.key === 'ArrowRight') go(index + 1)
       }}
-      className="relative overflow-hidden rounded-3xl select-none text-white transition-colors duration-700 motion-reduce:transition-none"
-      style={{ backgroundColor: current.color }}
+      className="relative overflow-hidden rounded-3xl select-none text-white"
     >
       <div
-        className="relative h-[360px] sm:h-[500px] touch-pan-y [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+        className="relative h-[340px] sm:h-[440px] touch-pan-y [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
         onPointerDown={(e) => { startX.current = e.clientX }}
         onPointerUp={(e) => {
           if (startX.current === null) return
@@ -85,22 +83,24 @@ export default function GarmentRunway({ garments, index, disabled, onChange }: P
 
       <div className="flex flex-col items-center gap-3 p-4 sm:p-6">
         <p aria-live="polite" className="text-xl font-semibold">{current.name}</p>
-        <div className="flex items-center justify-center gap-1">
-          <button type="button" aria-label="Previous garment" disabled={disabled} onClick={() => go(index - 1)} className="btn glass h-10 w-10 rounded-full text-xl disabled:opacity-30">←</button>
-          {garments.map((g, i) => (
-            <button
-              key={g.id}
-              type="button"
-              aria-label={g.name}
-              aria-pressed={i === index}
-              disabled={disabled}
-              onClick={() => go(i)}
-              className={`h-10 w-8 rounded border p-0.5 ${i === index ? 'border-white/40 bg-white/5' : 'border-transparent'}`}
-            >
-              <img src={g.cutout} alt="" className="h-full w-full object-contain" />
-            </button>
-          ))}
-          <button type="button" aria-label="Next garment" disabled={disabled} onClick={() => go(index + 1)} className="btn glass h-10 w-10 rounded-full text-xl disabled:opacity-30">→</button>
+        <div className="flex w-full flex-wrap items-center justify-center gap-2">
+          <button type="button" aria-label="Previous garment" disabled={disabled} onClick={() => go(index - 1)} className="btn glass h-11 w-11 shrink-0 rounded-full shadow-none text-xl disabled:opacity-30">←</button>
+          <div className="order-first grid w-full grid-cols-7 gap-1 sm:order-none sm:flex sm:w-auto sm:gap-2">
+            {garments.map((g, i) => (
+              <button
+                key={g.id}
+                type="button"
+                aria-label={g.name}
+                aria-pressed={i === index}
+                disabled={disabled}
+                onClick={() => go(i)}
+                className={`h-16 w-full sm:w-13 rounded-xl border-2 p-1 transition-colors focus-visible:outline-2 focus-visible:outline-orange ${i === index ? 'border-orange bg-orange/15' : 'border-white/10 bg-white/5 hover:border-white/40'}`}
+              >
+                <img src={g.cutout} alt="" className="h-full w-full object-contain" />
+              </button>
+            ))}
+          </div>
+          <button type="button" aria-label="Next garment" disabled={disabled} onClick={() => go(index + 1)} className="btn glass h-11 w-11 shrink-0 rounded-full shadow-none text-xl disabled:opacity-30">→</button>
         </div>
       </div>
     </section>
