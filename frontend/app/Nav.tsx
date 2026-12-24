@@ -24,7 +24,7 @@ export default function Nav() {
 
   return (
     <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-white/10 bg-ink/60 px-5 py-4 backdrop-blur-xl md:px-8">
-      <span className="text-xl font-bold text-orange">TryOn.ai</span>
+      <img src="/logo.svg" alt="TryOn.ai" className="h-9 w-auto" />
 
       <div className="hidden items-center gap-8 md:flex">
         {sections.map((s) => <a key={s.href} href={s.href} className={link}>{s.label}</a>)}

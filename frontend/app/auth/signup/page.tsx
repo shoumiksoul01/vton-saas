@@ -34,7 +34,7 @@ export default function SignUp() {
     <main className="min-h-screen glow bg-ink flex items-center justify-center px-4">
       <div className="glass rounded-2xl p-8 w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href="/" className="text-2xl font-bold text-orange">TryOn.ai</Link>
+          <Link href="/"><img src="/logo.svg" alt="TryOn.ai" className="inline-block h-9 w-auto" /></Link>
           <p className="text-silver mt-2">Create your free account</p>
         </div>
 

@@ -43,7 +43,7 @@ export default function Dashboard() {
   return (
     <main className="glow min-h-screen bg-ink">
       <nav className="sticky top-0 z-50 bg-ink/60 backdrop-blur-xl border-b border-white/10 px-6 py-4 flex justify-between items-center">
-        <Link href="/" className="text-xl font-bold text-orange">TryOn.ai</Link>
+        <Link href="/"><img src="/logo.svg" alt="TryOn.ai" className="inline-block h-9 w-auto" /></Link>
         <div className="flex items-center gap-4">
           <span className="text-sm text-white font-medium">{email}</span>
           <button

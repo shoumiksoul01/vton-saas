@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="glow border-t border-white/10 bg-ink px-6 py-12 text-sm text-silver">
       <div className="reveal glass mx-auto grid max-w-5xl gap-8 rounded-3xl p-8 sm:grid-cols-3">
         <div>
-          <p className="text-lg font-bold text-white">TryOn.ai</p>
+          <img src="/logo.svg" alt="TryOn.ai" className="h-9 w-auto" />
           <p className="mt-2">Built for clothing shops in Bangladesh.</p>
         </div>
         <nav aria-label="Product" className="flex flex-col items-start gap-2">

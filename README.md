@@ -1,6 +1,11 @@
 <div align="center">
 
-<h1>🧥 TryOn.ai</h1>
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="frontend/public/logo.svg">
+    <img src="frontend/public/logo-light.svg" alt="TryOn.ai" height="72">
+  </picture>
+</h1>
 
 <p><strong>AI-powered virtual try-on as a service — built for Bangladeshi e-commerce</strong></p>
 

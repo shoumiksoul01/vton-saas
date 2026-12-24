@@ -17,7 +17,7 @@ export default function Privacy() {
   return (
     <main className="min-h-screen bg-ink text-silver">
       <div className="mx-auto max-w-2xl px-6 py-16">
-        <Link href="/" className="font-bold text-orange">TryOn.ai</Link>
+        <Link href="/"><img src="/logo.svg" alt="TryOn.ai" className="inline-block h-9 w-auto" /></Link>
         <h1 className="display mt-8 text-5xl text-white">Privacy policy</h1>
         <p className="mt-2 text-sm text-silver">Last updated 24 December 2026</p>
         {sections.map(([title, text]) => (
