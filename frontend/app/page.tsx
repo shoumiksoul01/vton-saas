@@ -6,6 +6,7 @@ import BeforeAfter from './BeforeAfter'
 import Footer from './Footer'
 import Nav from './Nav'
 import Faq from './Faq'
+import WidgetPreview from './WidgetPreview'
 
 export default function Home() {
   return (
@@ -17,6 +18,8 @@ export default function Home() {
       <BeforeAfter />
 
       <HowItWorks />
+
+      <WidgetPreview />
 
       <Pricing />
 
