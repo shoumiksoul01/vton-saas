@@ -51,10 +51,15 @@ export default function HeroRunway() {
         ))}
 
         <div className="absolute inset-x-6 bottom-6 z-20 flex flex-col items-center gap-3 lg:bottom-8 lg:left-auto lg:right-8 lg:w-[28%] lg:items-end lg:text-right">
-          <p className="max-w-xs text-center text-sm text-white [text-shadow:0_2px_8px_rgb(0_0_0/0.9)] lg:text-right lg:text-base">A virtual try-on widget for online clothing shops.</p>
+          <p className="max-w-xs text-balance text-center text-sm text-white [text-shadow:0_2px_8px_rgb(0_0_0/0.9)] lg:text-right lg:text-base">A virtual try-on widget for online clothing shops.</p>
           <div className="flex flex-wrap justify-center gap-3 lg:justify-end">
-            <Link href="/auth/signup" className="btn btn-shine rounded-full bg-orange px-6 py-3 font-semibold text-ink">Start free</Link>
-            <Link href="/demo" className="btn glass rounded-full px-6 py-3 font-semibold">See live demo</Link>
+            <Link href="/demo" className="btn btn-shine demo-pulse flex items-center gap-2.5 rounded-full bg-orange py-2 pl-2 pr-6 text-lg font-bold text-ink">
+              <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-orange">
+                <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4 fill-current"><path d="M6 4l14 8-14 8z" /></svg>
+              </span>
+              See live demo
+            </Link>
+            <Link href="/auth/signup" className="btn glass flex items-center rounded-full px-6 py-3 font-semibold">Start free</Link>
           </div>
         </div>
 

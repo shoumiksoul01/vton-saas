@@ -114,3 +114,17 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.01em;
 }
+
+/* a ring spreads from the demo button to draw the eye */
+.demo-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-orange);
+  pointer-events: none;
+  animation: demo-pulse 2s ease-out infinite;
+}
+.demo-pulse { position: relative; }
+@keyframes demo-pulse { from { opacity: 0.9; } 70%, to { opacity: 0; inset: -12px; } }
+@media (prefers-reduced-motion: reduce) { .demo-pulse::after { display: none; } }
