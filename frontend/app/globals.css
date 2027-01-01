@@ -90,6 +90,12 @@ body {
 @keyframes scan { from { top: -20%; } to { top: 90%; } }
 @keyframes slide { from { translate: -100% 0; } to { translate: 300% 0; } }
 
+/* the try-on result dissolves in over the photo */
+@media (prefers-reduced-motion: no-preference) {
+  .handoff { animation: handoff 0.9s ease-out; }
+}
+@keyframes handoff { from { opacity: 0; filter: blur(12px); } }
+
 /* sections ease in as they scroll into view; browsers without support just show them */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

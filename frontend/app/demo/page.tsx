@@ -150,43 +150,52 @@ export default function DemoPage() {
             Your photo is sent to a third-party AI model to make the preview.
           </p>
 
-          {loading && personPreview ? (
-            <div className="relative flex h-80 items-center justify-center overflow-hidden rounded-2xl bg-white/5 p-3">
-              <img src={personPreview} alt="Your photo, being processed" className="max-h-full rounded-xl opacity-70" />
-              <span aria-hidden className="scan pointer-events-none absolute inset-x-0 h-1/4" />
-              <span aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 overflow-hidden bg-white/10">
-                <span className="progress-bar block h-full w-1/3 bg-orange" />
-              </span>
-            </div>
-          ) : resultImage ? (
-            <>
-              <div role="group" aria-label="Compare" className="mb-3 flex justify-center gap-1">
-                {[true, false].map((before) => (
-                  <button
-                    key={String(before)}
-                    type="button"
-                    aria-pressed={showBefore === before}
-                    onClick={() => setShowBefore(before)}
-                    className={`btn rounded-full px-5 py-1.5 text-sm font-semibold ${showBefore === before ? 'bg-orange text-ink' : 'glass text-silver'}`}
-                  >
-                    {before ? 'Before' : 'After'}
-                  </button>
-                ))}
+          {/* one fixed frame for every state, so nothing jumps when the result arrives */}
+          <div className="relative h-[420px]">
+            {(loading || resultImage) && personPreview ? (
+              <div className="absolute inset-0 overflow-hidden rounded-2xl bg-white/5">
+                <img
+                  src={personPreview}
+                  alt={loading ? 'Your photo, being processed' : showBefore ? 'Your original photo' : ''}
+                  className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 motion-reduce:transition-none ${loading ? 'opacity-70' : showBefore ? 'opacity-100' : 'opacity-0'}`}
+                />
+                {loading && <span aria-hidden className="scan pointer-events-none absolute inset-x-0 h-1/4" />}
+                {loading && (
+                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 overflow-hidden bg-white/10">
+                    <span className="progress-bar block h-full w-1/3 bg-orange" />
+                  </span>
+                )}
+                {resultImage && (
+                  <>
+                    <img
+                      src={resultImage}
+                      alt={showBefore ? '' : `You wearing the ${selectedGarment.name}`}
+                      className={`handoff absolute inset-0 h-full w-full object-contain transition-opacity duration-500 motion-reduce:transition-none ${showBefore ? 'opacity-0' : 'opacity-100'}`}
+                    />
+                  <div role="group" aria-label="Compare" className="absolute inset-x-0 top-3 z-10 flex justify-center gap-1">
+                    {[true, false].map((before) => (
+                      <button
+                        key={String(before)}
+                        type="button"
+                        aria-pressed={showBefore === before}
+                        onClick={() => setShowBefore(before)}
+                        className={`btn rounded-full px-5 py-1.5 text-sm font-semibold ${showBefore === before ? 'bg-orange text-ink' : 'glass text-silver'}`}
+                      >
+                        {before ? 'Before' : 'After'}
+                      </button>
+                    ))}
+                  </div>
+                  </>
+                )}
               </div>
-              <img
-                src={showBefore && personPreview ? personPreview : resultImage}
-                alt={showBefore ? 'Your original photo' : `You wearing the ${selectedGarment.name}`}
-                className="mx-auto h-[420px] w-full rounded-2xl object-contain"
-              />
-            </>
-          ) : (
+            ) : (
             <label
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
                 e.preventDefault()
                 choosePhoto(e.dataTransfer.files[0])
               }}
-              className="flex h-80 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-white/15 bg-white/5 p-3 text-center hover:border-orange focus-within:border-orange"
+              className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-white/15 bg-white/5 p-3 text-center hover:border-orange focus-within:border-orange"
             >
               <input type="file" accept="image/*" disabled={loading} onChange={(e) => choosePhoto(e.target.files?.[0])} className="sr-only" />
               {personPreview ? (
@@ -205,7 +214,8 @@ export default function DemoPage() {
                 </>
               )}
             </label>
-          )}
+            )}
+          </div>
 
           {!resultImage && !loading && (
             <button type="button" onClick={useSamplePhoto} className="btn glass mt-3 w-full rounded-full py-2.5 text-sm font-medium">
