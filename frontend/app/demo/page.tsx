@@ -52,6 +52,7 @@ export default function DemoPage() {
   const [resultImage, setResultImage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [showBefore, setShowBefore] = useState(false)
+  const [dragging, setDragging] = useState(false)
 
   const [seconds, setSeconds] = useState(0)
 
@@ -185,12 +186,20 @@ export default function DemoPage() {
               </div>
             ) : (
             <label
-              onDragOver={(e) => e.preventDefault()}
+              onDragOver={(e) => {
+                e.preventDefault()
+                setDragging(true)
+              }}
+              onDragLeave={(e) => {
+                // moving over a child also fires this, so ignore it
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false)
+              }}
               onDrop={(e) => {
                 e.preventDefault()
+                setDragging(false)
                 choosePhoto(e.dataTransfer.files[0])
               }}
-              className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-white/15 bg-white/5 p-3 text-center hover:border-orange focus-within:border-orange"
+              className={`absolute inset-0 flex cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed p-3 text-center transition duration-200 hover:border-orange focus-within:border-orange motion-reduce:transition-none ${dragging ? 'scale-[1.03] border-orange bg-orange/15 motion-reduce:scale-100' : 'border-white/15 bg-white/5'}`}
             >
               <input type="file" accept="image/*" disabled={loading} onChange={(e) => choosePhoto(e.target.files?.[0])} className="sr-only" />
               {personPreview ? (
