@@ -37,7 +37,8 @@ export default function HeroRunway() {
       const scrolled = parseFloat(getComputedStyle(pin).top) - el.getBoundingClientRect().top
       const p = still.matches || distance <= 0 ? 1 : Math.min(1, Math.max(0, scrolled / distance))
       const rise = Math.min(1, p / SETTLE_AT)
-      el.style.setProperty('--rise', String(rise))
+      // the movement eases out so it lands softly; outfit changes stay evenly spaced
+      el.style.setProperty('--rise', String(rise * (2 - rise)))
       setSettled(rise === 1)
       if (rise < 1) setIndex(Math.min(count - 1, Math.floor(rise * count)))
     }
@@ -78,7 +79,7 @@ export default function HeroRunway() {
       {/* magazine cover: the headline sits behind the model, everything else in front */}
       <div className="relative mx-auto h-full max-w-7xl overflow-hidden motion-reduce:h-[640px] lg:max-h-[720px] [container-type:inline-size]">
         <h1>
-          <span className="display absolute inset-x-0 top-20 z-0 block whitespace-nowrap text-center text-[25cqw] leading-none text-orange [translate:0_calc((1-var(--rise,0))*10svh)] sm:[translate:0_calc((1-var(--rise,0))*24svh)] motion-reduce:[translate:none] sm:top-4">Try it on</span>{' '}
+          <span className="display absolute inset-x-0 top-20 z-0 block whitespace-nowrap text-center text-[25cqw] leading-none text-orange [translate:0_calc((1-var(--rise,0))*10svh)] sm:[translate:0_calc((1-var(--rise,0))*24svh)] [scale:calc(1.08-var(--rise,0)*0.08)] will-change-transform motion-reduce:[translate:none] motion-reduce:[scale:none] sm:top-4">Try it on</span>{' '}
           <span className={`${extras} display absolute inset-x-6 bottom-36 z-20 text-center text-3xl leading-tight [text-shadow:0_2px_12px_rgb(0_0_0/0.9)] sm:text-5xl lg:bottom-28 lg:left-8 lg:right-auto lg:w-[30%] text-balance lg:text-left lg:text-6xl`}>before you buy it</span>
         </h1>
 
@@ -88,7 +89,7 @@ export default function HeroRunway() {
             src={item.look}
             alt={i === index ? `Model wearing the ${item.name}` : ''}
             aria-hidden={i !== index}
-            className={`absolute bottom-0 left-1/2 z-10 h-[88%] -translate-x-1/2 translate-y-[calc((1-var(--rise,0))*4svh)] sm:translate-y-[calc((1-var(--rise,0))*8svh)] motion-reduce:translate-y-0 fade-legs object-contain object-bottom drop-shadow-2xl transition-opacity duration-700 motion-reduce:transition-none sm:h-[92%] ${i === index ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute bottom-0 left-1/2 h-[88%] origin-bottom -translate-x-1/2 translate-y-[calc((1-var(--rise,0))*4svh)] [scale:calc(0.92+var(--rise,0)*0.08)] will-change-transform sm:translate-y-[calc((1-var(--rise,0))*8svh)] motion-reduce:translate-y-0 motion-reduce:[scale:none] fade-legs object-contain object-bottom drop-shadow-2xl transition-opacity motion-reduce:transition-none sm:h-[92%] ${i === index ? 'z-[11] opacity-100 duration-500' : 'z-10 opacity-0 delay-500 duration-0'}`}
             style={{ maxWidth: 'none' }}
           />
         ))}
