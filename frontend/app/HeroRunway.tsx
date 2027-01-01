@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 
 // Every look comes from the same base photo at the same size, so they line up.
@@ -11,32 +11,75 @@ const items: { name: string; file: string; look: string }[] = [
   { name: 'Lapel Shirt', file: 'lapel-shirt', look: '/looks/g7.webp' },
 ]
 
+const SETTLE_AT = 0.85 // share of the scroll story after which the normal hero takes over
+
+// controls stay hidden (and unfocusable) until the headline has risen into place
+const extras = 'transition-[opacity,visibility] duration-500 group-data-[settled=false]:invisible group-data-[settled=false]:opacity-0 motion-reduce:!visible motion-reduce:!opacity-100'
+
 export default function HeroRunway() {
+  const section = useRef<HTMLElement>(null)
+  const [settled, setSettled] = useState(false)
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const count = items.length
 
+  // scrolling drives the intro: the headline rises and the model changes clothes
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const el = section.current
+    if (!el) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      const pin = el.firstElementChild as HTMLElement
+      const distance = el.offsetHeight - pin.offsetHeight
+      const scrolled = parseFloat(getComputedStyle(pin).top) - el.getBoundingClientRect().top
+      const p = still.matches || distance <= 0 ? 1 : Math.min(1, Math.max(0, scrolled / distance))
+      const rise = Math.min(1, p / SETTLE_AT)
+      el.style.setProperty('--rise', String(rise))
+      setSettled(rise === 1)
+      if (rise < 1) setIndex(Math.min(count - 1, Math.floor(rise * count)))
+    }
+    const schedule = () => { frame ||= requestAnimationFrame(update) }
+
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    still.addEventListener('change', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      still.removeEventListener('change', schedule)
+    }
+  }, [count])
+
+  useEffect(() => {
+    if (!settled || paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = setTimeout(() => setIndex((i) => (i + 1) % count), 3500)
     return () => clearTimeout(timer)
-  }, [index, paused, count])
+  }, [index, settled, paused, count])
 
   const go = (step: number) => setIndex((i) => (i + step + count) % count)
 
   return (
     <section
-      className="relative overflow-hidden bg-[linear-gradient(to_bottom,transparent_calc(100%-10rem),#161316),radial-gradient(ellipse_at_0%_55%,#8a3a1a,#453027_35%,#161316_75%)] text-white"
+      ref={section}
+      data-settled={settled}
+      className="group relative h-[calc(320svh-4.5rem)] bg-ink text-white motion-reduce:h-auto"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
+      {/* pinned below the nav while the tall section scrolls past */}
+      <div className="sticky top-[4.5rem] h-[calc(100svh-4.5rem)] min-h-[560px] overflow-clip bg-[linear-gradient(to_bottom,transparent_calc(100%-10rem),#161316),radial-gradient(ellipse_at_0%_55%,#8a3a1a,#453027_35%,#161316_75%)] motion-reduce:static motion-reduce:h-auto motion-reduce:min-h-0">
       {/* magazine cover: the headline sits behind the model, everything else in front */}
-      <div className="relative mx-auto h-[640px] max-w-7xl overflow-hidden sm:h-[720px] lg:h-[min(720px,calc(100svh-4.5rem))] lg:min-h-[560px] [container-type:inline-size]">
+      <div className="relative mx-auto h-full max-w-7xl overflow-hidden motion-reduce:h-[640px] lg:max-h-[720px] [container-type:inline-size]">
         <h1>
-          <span className="display absolute inset-x-0 top-20 z-0 block whitespace-nowrap text-center text-[25cqw] leading-none text-orange sm:top-4">Try it on</span>{' '}
-          <span className="display absolute inset-x-6 bottom-36 z-20 text-center text-3xl leading-tight [text-shadow:0_2px_12px_rgb(0_0_0/0.9)] sm:text-5xl lg:bottom-28 lg:left-8 lg:right-auto lg:w-[30%] text-balance lg:text-left lg:text-6xl">before you buy it</span>
+          <span className="display absolute inset-x-0 top-20 z-0 block whitespace-nowrap text-center text-[25cqw] leading-none text-orange [translate:0_calc((1-var(--rise,0))*10svh)] sm:[translate:0_calc((1-var(--rise,0))*24svh)] motion-reduce:[translate:none] sm:top-4">Try it on</span>{' '}
+          <span className={`${extras} display absolute inset-x-6 bottom-36 z-20 text-center text-3xl leading-tight [text-shadow:0_2px_12px_rgb(0_0_0/0.9)] sm:text-5xl lg:bottom-28 lg:left-8 lg:right-auto lg:w-[30%] text-balance lg:text-left lg:text-6xl`}>before you buy it</span>
         </h1>
 
         {items.map((item, i) => (
@@ -50,7 +93,7 @@ export default function HeroRunway() {
           />
         ))}
 
-        <div className="absolute inset-x-6 bottom-6 z-20 flex flex-col items-center gap-3 lg:bottom-8 lg:left-auto lg:right-8 lg:w-[28%] lg:items-end lg:text-right">
+        <div className={`${extras} absolute inset-x-6 bottom-6 z-20 flex flex-col items-center gap-3 lg:bottom-8 lg:left-auto lg:right-8 lg:w-[28%] lg:items-end lg:text-right`}>
           <p className="max-w-xs text-balance text-center text-sm text-white [text-shadow:0_2px_8px_rgb(0_0_0/0.9)] lg:text-right lg:text-base">A virtual try-on widget for online clothing shops.</p>
           <div className="flex flex-wrap justify-center gap-3 lg:justify-end">
             <Link href="/demo" className="btn btn-shine demo-pulse flex items-center gap-2.5 rounded-full bg-orange py-2 pl-2 pr-6 text-lg font-bold text-ink">
@@ -63,8 +106,9 @@ export default function HeroRunway() {
           </div>
         </div>
 
-        <button type="button" aria-label="Previous garment" onClick={() => go(-1)} className="btn glass absolute left-4 top-[68%] z-20 h-11 w-11 rounded-full lg:left-[31%] lg:top-1/2">←</button>
-        <button type="button" aria-label="Next garment" onClick={() => go(1)} className="btn glass absolute right-4 top-[68%] z-20 h-11 w-11 rounded-full lg:right-[31%] lg:top-1/2">→</button>
+        <button type="button" aria-label="Previous garment" onClick={() => go(-1)} className={`${extras} btn glass absolute left-4 top-[68%] z-20 h-11 w-11 rounded-full lg:left-[31%] lg:top-1/2`}>←</button>
+        <button type="button" aria-label="Next garment" onClick={() => go(1)} className={`${extras} btn glass absolute right-4 top-[68%] z-20 h-11 w-11 rounded-full lg:right-[31%] lg:top-1/2`}>→</button>
+      </div>
       </div>
     </section>
   )
