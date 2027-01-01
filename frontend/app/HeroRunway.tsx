@@ -23,7 +23,7 @@ export default function HeroRunway() {
   const [paused, setPaused] = useState(false)
   const count = items.length
 
-  // scrolling drives the intro: the headline rises and the model changes clothes
+  // scrolling drives the intro: the headline and model rise, and he changes clothes
   useEffect(() => {
     const el = section.current
     if (!el) return
@@ -88,7 +88,7 @@ export default function HeroRunway() {
             src={item.look}
             alt={i === index ? `Model wearing the ${item.name}` : ''}
             aria-hidden={i !== index}
-            className={`absolute bottom-0 left-1/2 z-10 h-[88%] -translate-x-1/2 fade-legs object-contain object-bottom drop-shadow-2xl transition-opacity duration-700 motion-reduce:transition-none sm:h-[92%] ${i === index ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute bottom-0 left-1/2 z-10 h-[88%] -translate-x-1/2 translate-y-[calc((1-var(--rise,0))*4svh)] sm:translate-y-[calc((1-var(--rise,0))*8svh)] motion-reduce:translate-y-0 fade-legs object-contain object-bottom drop-shadow-2xl transition-opacity duration-700 motion-reduce:transition-none sm:h-[92%] ${i === index ? 'opacity-100' : 'opacity-0'}`}
             style={{ maxWidth: 'none' }}
           />
         ))}
