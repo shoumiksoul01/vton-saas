@@ -160,11 +160,6 @@ export default function DemoPage() {
                   className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 motion-reduce:transition-none ${loading ? 'opacity-70' : showBefore ? 'opacity-100' : 'opacity-0'}`}
                 />
                 {loading && <span aria-hidden className="scan pointer-events-none absolute inset-x-0 h-1/4" />}
-                {loading && (
-                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 overflow-hidden bg-white/10">
-                    <span className="progress-bar block h-full w-1/3 bg-orange" />
-                  </span>
-                )}
                 {resultImage && (
                   <>
                     <img
@@ -226,9 +221,12 @@ export default function DemoPage() {
           <button
             onClick={resultImage ? handleDownload : handleTryOn}
             disabled={loading || disabledLook}
-            className={`btn mt-3 w-full rounded-full py-3.5 font-medium ${disabledLook || loading ? 'glass text-silver' : 'btn-shine bg-orange text-ink'}`}
+            aria-busy={loading}
+            className={`btn relative mt-3 w-full overflow-hidden rounded-full py-3.5 font-medium ${loading ? 'glass text-white' : disabledLook ? 'glass text-silver' : 'btn-shine bg-orange text-ink'}`}
           >
-            {loading ? `Creating your look… ${seconds}s` : resultImage ? 'Download' : personFile ? 'Try it on' : 'Upload a photo first'}
+            {/* loops, because the server does not report real progress */}
+            {loading && <span aria-hidden className="progress-bar absolute inset-y-0 left-0 w-1/3 bg-orange/50 motion-reduce:hidden" />}
+            <span className="relative">{loading ? `Creating your look… ${seconds}s` : resultImage ? 'Download' : personFile ? 'Try it on' : 'Upload a photo first'}</span>
           </button>
           {resultImage && (
             <div className="mt-3 grid grid-cols-2 gap-2">
