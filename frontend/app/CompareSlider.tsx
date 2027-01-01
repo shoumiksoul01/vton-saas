@@ -5,9 +5,9 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 const photo = 'absolute inset-0 h-full w-full object-cover object-top'
 
 const SEGMENTS = 40
-const MAX_BEND = 22 // how far the grab point can pull ahead of the ends, in % of width
-const STIFFNESS = 70
-const DAMPING = 12
+const MAX_BEND = 18 // how far the grab point can pull ahead of the ends, in % of width
+const STIFFNESS = 40 // soft, so the bend stays visible while dragging
+const DAMPING = 11 // high enough that it settles without wobbling
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v))
 
@@ -16,7 +16,8 @@ function curve(pos: number, end: number, grabY: number) {
   return Array.from({ length: SEGMENTS + 1 }, (_, i) => {
     const y = i / SEGMENTS
     const t = y < grabY ? y / grabY : (1 - y) / (1 - grabY)
-    const x = end + (pos - end) * Math.sin((t * Math.PI) / 2)
+    // eases in at both ends and rounds off at the grab point, with no kink anywhere
+    const x = end + (pos - end) * t * t * (3 - 2 * t)
     return [x, y * 100]
   })
 }
@@ -55,7 +56,7 @@ export default function CompareSlider() {
   const drag = (e: PointerEvent<HTMLDivElement>) => {
     const box = e.currentTarget.getBoundingClientRect()
     setPos(clamp(((e.clientX - box.left) / box.width) * 100, 0, 100))
-    setGrabY(clamp((e.clientY - box.top) / box.height, 0.08, 0.92))
+    setGrabY(clamp((e.clientY - box.top) / box.height, 0.15, 0.85)) // too close to an edge, the bend turns into a sharp hook
   }
 
   const points = curve(pos, end, grabY)
