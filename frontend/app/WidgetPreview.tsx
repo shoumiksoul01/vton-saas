@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import PillToggle from './PillToggle'
 
 // A look-alike of public/widget.js inside a fake shop. It never calls the API.
 type Step = 'closed' | 'upload' | 'ready' | 'loading' | 'result'
@@ -28,14 +29,13 @@ export default function WidgetPreview() {
       <h2 className="reveal display text-4xl text-white sm:text-6xl">See it in your store</h2>
       <p className="mx-auto mt-3 max-w-md text-silver">Tap “Try it on” in this sample shop. The preview uses a sample photo and result.</p>
 
-      <div role="group" aria-label="Popup theme" className="mt-6 flex justify-center gap-2">
-        {(['dark', 'light'] as const).map((name) => (
-          <button key={name} type="button" aria-pressed={theme === name} onClick={() => setTheme(name)}
-            className={`btn rounded-full px-5 py-1.5 text-sm font-semibold capitalize ${theme === name ? 'bg-orange text-ink' : 'glass text-silver'}`}>
-            {name} popup
-          </button>
-        ))}
-      </div>
+      <PillToggle
+        label="Popup theme"
+        options={[{ value: 'dark', text: 'Dark popup' }, { value: 'light', text: 'Light popup' }]}
+        value={theme}
+        onChange={setTheme}
+        className="relative mx-auto mt-6"
+      />
 
       <div className="glass mx-auto mt-8 w-full max-w-[320px] rounded-[2.75rem] p-2.5">
         <div

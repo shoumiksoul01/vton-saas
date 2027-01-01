@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { demoTryOn } from '@/lib/api'
 import GarmentRunway, { type Garment } from './GarmentRunway'
+import PillToggle from '../PillToggle'
 
 const garments: Garment[] = [
   { id: 'g1', name: 'Classic White Shirt', image: '/garments/white-shirt.jpg', cutout: '/garments/cutouts/white-shirt.webp', description: 'a white formal cotton shirt', word: 'white' },
@@ -168,19 +169,13 @@ export default function DemoPage() {
                       alt={showBefore ? '' : `You wearing the ${selectedGarment.name}`}
                       className={`handoff absolute inset-0 h-full w-full object-contain transition-opacity duration-500 motion-reduce:transition-none ${showBefore ? 'opacity-0' : 'opacity-100'}`}
                     />
-                  <div role="group" aria-label="Compare" className="absolute inset-x-0 top-3 z-10 flex justify-center gap-1">
-                    {[true, false].map((before) => (
-                      <button
-                        key={String(before)}
-                        type="button"
-                        aria-pressed={showBefore === before}
-                        onClick={() => setShowBefore(before)}
-                        className={`btn rounded-full px-5 py-1.5 text-sm font-semibold ${showBefore === before ? 'bg-orange text-ink' : 'glass text-silver'}`}
-                      >
-                        {before ? 'Before' : 'After'}
-                      </button>
-                    ))}
-                  </div>
+                    <PillToggle
+                      label="Compare"
+                      options={[{ value: 'before', text: 'Before' }, { value: 'after', text: 'After' }]}
+                      value={showBefore ? 'before' : 'after'}
+                      onChange={(v) => setShowBefore(v === 'before')}
+                      className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2"
+                    />
                   </>
                 )}
               </div>
