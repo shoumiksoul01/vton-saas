@@ -46,7 +46,7 @@ export default function Nav() {
       </button>
 
       {open && (
-        <div id="mobile-menu" className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-white/10 bg-ink px-5 py-4 md:hidden">
+        <div id="mobile-menu" className="menu-in absolute inset-x-0 top-full flex flex-col gap-1 border-b border-white/10 bg-ink px-5 py-4 md:hidden">
           {sections.map((s) => <a key={s.href} href={s.href} onClick={close} className={`${link} py-3`}>{s.label}</a>)}
           <Link href="/auth/login" onClick={close} className={`${link} py-3`}>Login</Link>
           <Link href="/auth/signup" onClick={close} className={`${cta} mt-2 text-center`}>Get Started Free</Link>

@@ -102,6 +102,12 @@ body {
 }
 @keyframes check-draw { from { stroke-dashoffset: 1; } }
 
+/* the mobile menu grows out of its button, top right */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-in { transform-origin: calc(100% - 2.5rem) 0; animation: menu-in 0.2s ease-out; }
+}
+@keyframes menu-in { from { opacity: 0; scale: 0.85; } }
+
 /* sections ease in as they scroll into view; browsers without support just show them */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

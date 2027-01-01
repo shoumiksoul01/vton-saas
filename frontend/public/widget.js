@@ -88,7 +88,21 @@
       );
   }
 
-  function openModal(garmentImage, garmentDesc) {
+  // the popup grows out of the button the shopper pressed
+  function growFrom(overlay, trigger) {
+    const modal = overlay.querySelector('.tryon-modal');
+    if (!modal.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const from = trigger.getBoundingClientRect();
+    const to = modal.getBoundingClientRect();
+    modal.style.transformOrigin = `${from.left + from.width / 2 - to.left}px ${from.top + from.height / 2 - to.top}px`;
+
+    const timing = { duration: 280, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' };
+    overlay.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+    modal.animate([{ transform: 'scale(0.2)' }, { transform: 'scale(1)' }], timing);
+  }
+
+  function openModal(garmentImage, garmentDesc, trigger) {
     const overlay = document.createElement('div');
     overlay.className = `tryon-modal-overlay tryon-${THEME}`;
 
@@ -107,6 +121,7 @@
     `;
 
     document.body.appendChild(overlay);
+    growFrom(overlay, trigger);
 
     const closeBtn = overlay.querySelector('.tryon-close');
     const uploadBox = overlay.querySelector('#tryon-upload-box');
@@ -207,7 +222,7 @@
           console.error('TryOn.ai widget: trigger element missing data-garment-image attribute.');
           return;
         }
-        openModal(garmentImage, garmentDesc);
+        openModal(garmentImage, garmentDesc, el);
       });
     });
   }
