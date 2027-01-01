@@ -38,8 +38,16 @@ body {
   /* soft orange light so the glass has something to blur */
   .glow {
     background-image:
-      radial-gradient(40rem 26rem at 12% 20%, rgb(255 109 41 / 0.22), transparent 70%),
-      radial-gradient(36rem 24rem at 90% 80%, rgb(255 109 41 / 0.16), transparent 70%);
+      radial-gradient(40rem 26rem at 12% 45%, rgb(255 109 41 / 0.22), transparent 70%),
+      radial-gradient(36rem 24rem at 90% 55%, rgb(255 109 41 / 0.16), transparent 70%);
+  }
+
+  /* the brown section melts into the dark ones above and below it */
+  .fade-bark {
+    background-image:
+      radial-gradient(40rem 26rem at 12% 30%, rgb(255 109 41 / 0.18), transparent 70%),
+      radial-gradient(36rem 24rem at 90% 75%, rgb(255 109 41 / 0.14), transparent 70%),
+      linear-gradient(to bottom, var(--color-ink), var(--color-bark) 24rem, var(--color-bark) calc(100% - 24rem), var(--color-ink));
   }
 
   .btn {
@@ -119,6 +127,18 @@ body {
   }
 }
 @keyframes reveal { from { opacity: 0; transform: translateY(24px); } }
+
+/* the giant "Pricing" word climbs slowly out from behind the plan cards */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .price-rise {
+      animation: price-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
+@keyframes price-rise { from { translate: 0 60%; } }
 
 @media (prefers-reduced-motion: reduce) {
   .scan, .progress-bar { animation: none; }

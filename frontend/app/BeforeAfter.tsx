@@ -3,9 +3,9 @@ import CompareSlider from './CompareSlider'
 
 export default function BeforeAfter() {
   return (
-    <section className="glow bg-ink px-6 py-20 text-center">
-      <h2 className="reveal display text-4xl text-white sm:text-6xl">Before and after</h2>
-      <p className="mt-3 text-silver">Drag the handle to compare.</p>
+    <section className="glow bg-ink px-6 py-28 text-center sm:py-36">
+      <h2 className="display text-4xl text-white sm:text-6xl">Before and after</h2>
+      <p className="mt-6 text-silver">Drag the handle to compare.</p>
       <div className="reveal">
         <CompareSlider />
       </div>

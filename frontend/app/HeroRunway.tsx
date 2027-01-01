@@ -26,7 +26,7 @@ export default function HeroRunway() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[radial-gradient(ellipse_at_0%_55%,#8a3a1a,#453027_35%,#161316_75%)] text-white"
+      className="relative overflow-hidden bg-[linear-gradient(to_bottom,transparent_calc(100%-10rem),#161316),radial-gradient(ellipse_at_0%_55%,#8a3a1a,#453027_35%,#161316_75%)] text-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

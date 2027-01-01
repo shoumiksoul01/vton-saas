@@ -94,14 +94,14 @@ export default function HowItWorks() {
   }, [])
 
   return (
-    <section id="how-it-works" className="scroll-mt-16 glow bg-bark px-6 py-16">
+    <section id="how-it-works" className="scroll-mt-16 fade-bark px-6 py-28 sm:py-36">
       <div className="mx-auto max-w-6xl">
-      <h2 className="reveal display text-center text-5xl leading-tight text-orange sm:text-7xl sm:leading-tight">
+      <h2 className="display text-center text-5xl leading-tight text-orange sm:text-7xl sm:leading-tight">
         <span className="block">Easy to set up,</span>
         <span className="block"><span className="rounded-lg bg-orange px-2 text-ink">simple</span> to use</span>
       </h2>
 
-      <div className="mt-8 lg:grid lg:grid-cols-[1fr_1fr_auto] lg:gap-12">
+      <div className="mt-16 lg:grid lg:grid-cols-[1fr_1fr_auto] lg:gap-12">
         <ol>
           {steps.map((step, i) => (
             <li key={step.title} data-step={i} ref={(el) => { refs.current[i] = el }} className="flex flex-col justify-center py-8 lg:min-h-[60vh] lg:py-0">

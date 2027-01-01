@@ -25,14 +25,14 @@ const button = 'mt-auto block rounded-full px-6 py-3 text-center font-semibold'
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="scroll-mt-16 overflow-hidden bg-[radial-gradient(ellipse_at_100%_40%,#8a3a1a,#453027_35%,#161316_75%)] px-6 py-20">
+    <section id="pricing" className="scroll-mt-16 overflow-clip bg-[linear-gradient(to_bottom,#161316,transparent_14rem,transparent_calc(100%-14rem),#161316),radial-gradient(ellipse_at_100%_50%,#8a3a1a,#453027_35%,#161316_75%)] px-6 py-28 sm:py-36">
       <div className="relative mx-auto max-w-3xl">
-        {/* the oversized heading sits behind the glass cards */}
-        <h2 className="select-none text-center display text-[31vw] leading-none text-orange md:text-[16rem]">
+        {/* the oversized heading rises slowly behind the glass cards as you scroll */}
+        <h2 className="price-rise select-none text-center display text-[31vw] leading-none text-orange md:text-[16rem]">
           Pricing
         </h2>
 
-        <div className="reveal relative -mt-[9vw] grid gap-4 md:-mt-20 md:grid-cols-2">
+        <div className="relative -mt-[9vw] grid gap-4 md:-mt-20 md:grid-cols-2">
           {plans.map((plan) => (
             <div key={plan.name} className="flex flex-col rounded-3xl border border-white/20 bg-white/5 p-8 shadow-xl shadow-black/40 backdrop-blur-lg">
               <h3 className="font-semibold text-white">{plan.name} plan</h3>

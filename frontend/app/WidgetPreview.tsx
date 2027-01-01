@@ -25,9 +25,9 @@ export default function WidgetPreview() {
   }, [step])
 
   return (
-    <section id="preview" className="glow scroll-mt-16 bg-ink px-6 py-20 text-center">
-      <h2 className="reveal display text-4xl text-white sm:text-6xl">See it in your store</h2>
-      <p className="mx-auto mt-3 max-w-md text-silver">Tap “Try it on” in this sample shop. The preview uses a sample photo and result.</p>
+    <section id="preview" className="glow scroll-mt-16 bg-ink px-6 py-28 text-center sm:py-36">
+      <h2 className="display text-4xl text-white sm:text-6xl">See it in your store</h2>
+      <p className="mx-auto mt-6 max-w-md text-silver">Tap “Try it on” in this sample shop. The preview uses a sample photo and result.</p>
 
       <PillToggle
         label="Popup theme"
