@@ -96,6 +96,12 @@ body {
 }
 @keyframes handoff { from { opacity: 0; filter: blur(12px); } }
 
+/* the copy checkmark draws itself */
+@media (prefers-reduced-motion: no-preference) {
+  .check-draw path { stroke-dasharray: 1; animation: check-draw 0.3s ease-out; }
+}
+@keyframes check-draw { from { stroke-dashoffset: 1; } }
+
 /* sections ease in as they scroll into view; browsers without support just show them */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

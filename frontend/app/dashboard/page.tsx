@@ -2,12 +2,12 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import CopyButton from './CopyButton'
 
 export default function Dashboard() {
   const router = useRouter()
   const [apiKey, setApiKey] = useState('')
   const [email, setEmail] = useState('')
-  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     const key = localStorage.getItem('api_key')
@@ -19,12 +19,6 @@ export default function Dashboard() {
     setApiKey(key)
     setEmail(em || '')
   }, [router])
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(apiKey)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
 
   const handleLogout = () => {
     localStorage.removeItem('api_key')
@@ -69,12 +63,7 @@ export default function Dashboard() {
               readOnly
               className="flex-1 border border-white/15 rounded-lg px-4 py-2 text-sm font-mono bg-ink text-white"
             />
-            <button
-              onClick={handleCopy}
-              className="btn btn-shine px-4 py-2 bg-orange text-ink rounded-lg text-sm font-medium"
-            >
-              {copied ? 'Copied!' : 'Copy'}
-            </button>
+            <CopyButton text={apiKey} label="API key" />
           </div>
         </div>
 
@@ -83,11 +72,17 @@ export default function Dashboard() {
           <p className="text-xs text-silver mb-3">
             1. Paste this script once, just before the closing body tag of your product pages.
           </p>
-          <div className="bg-ink rounded-lg p-4 text-orange text-xs font-mono overflow-x-auto whitespace-pre">{embedCode}</div>
+          <div className="flex items-start gap-2">
+            <div className="min-w-0 flex-1 bg-ink rounded-lg p-4 text-orange text-xs font-mono overflow-x-auto whitespace-pre">{embedCode}</div>
+            <CopyButton text={embedCode} label="script tag" />
+          </div>
           <p className="text-xs text-silver mt-4 mb-3">
             2. Add this button next to each product, with that product&apos;s own image address.
           </p>
-          <div className="bg-ink rounded-lg p-4 text-orange text-xs font-mono overflow-x-auto whitespace-pre">{buttonCode}</div>
+          <div className="flex items-start gap-2">
+            <div className="min-w-0 flex-1 bg-ink rounded-lg p-4 text-orange text-xs font-mono overflow-x-auto whitespace-pre">{buttonCode}</div>
+            <CopyButton text={buttonCode} label="button code" />
+          </div>
         </div>
 
         <div className="glass rounded-2xl p-6">
