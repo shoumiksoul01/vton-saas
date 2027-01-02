@@ -116,9 +116,9 @@ export default function HowItWorks() {
 
         <div className="hidden lg:block">
           <div className="sticky top-[20vh] flex h-[60vh] items-center">
-            <div className="relative mx-auto aspect-square w-full max-w-[60vh]">
+            <div className="relative mx-auto aspect-square w-full max-w-[60vh] [perspective:1200px]">
               {steps.map((step, i) => (
-                <div key={step.title} aria-hidden={i !== active} className={`absolute inset-0 transition-all duration-700 ease-out motion-reduce:transition-none ${i === active ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}>
+                <div key={step.title} aria-hidden={i !== active} className={`absolute inset-0 transition-all duration-500 [backface-visibility:hidden] motion-reduce:transform-none motion-reduce:transition-none ${i === active ? 'opacity-100 delay-300 ease-out' : `pointer-events-none opacity-0 ease-in ${i < active ? '[transform:rotateY(-90deg)]' : '[transform:rotateY(90deg)]'}`}`}>
                   <div {...tilt} className={`tilt ${panel} ${tones[i]} h-full`}>
                     {step.visual}
                   </div>
