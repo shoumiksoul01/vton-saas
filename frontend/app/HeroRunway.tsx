@@ -11,11 +11,12 @@ const items: { name: string; file: string; look: string }[] = [
   { name: 'Lapel Shirt', file: 'lapel-shirt', look: '/looks/g7.webp' },
 ]
 
-const SETTLE_AT = 0.85 // share of the scroll story after which the normal hero takes over
+const SETTLE_AT = 0.58 // share of the scroll story after which the normal hero takes over
+const FLY_AT = 0.68 // from here the camera flies through the "O"
 const HOLD = 450 // ms each look stays up, so a fast flick still shows every change
 
 // controls stay hidden (and unfocusable) until the headline has risen into place
-const extras = 'transition-[opacity,visibility] duration-500 group-data-[settled=false]:invisible group-data-[settled=false]:opacity-0 motion-reduce:!visible motion-reduce:!opacity-100'
+const extras = 'leaves transition-[opacity,visibility] duration-500 group-data-[settled=false]:invisible group-data-[settled=false]:opacity-0 motion-reduce:!visible motion-reduce:!opacity-100'
 
 export default function HeroRunway() {
   const section = useRef<HTMLElement>(null)
@@ -43,6 +44,37 @@ export default function HeroRunway() {
       // the movement eases out so it lands softly; outfit changes stay evenly spaced
       el.style.setProperty('--rise', String(rise * (2 - rise)))
       setSettled(rise === 1)
+
+      const fly = still.matches ? 0 : Math.max(0, (p - FLY_AT) / (1 - FLY_AT))
+      el.dataset.flying = String(fly > 0)
+      const zoom = el.querySelector<HTMLElement>('.zoom')
+      const hole = el.querySelector<HTMLElement>('.portal')
+      if (fly > 0 && zoom && hole) {
+        // layout offsets ignore transforms, so these hold steady while zooming
+        const centre = (node: HTMLElement) => {
+          let x = node.offsetWidth / 2
+          let y = node.offsetHeight / 2
+          for (let n: HTMLElement | null = node; n && n !== pin; n = n.offsetParent as HTMLElement | null) {
+            x += n.offsetLeft
+            y += n.offsetTop
+          }
+          return { x, y }
+        }
+        const h = centre(hole)
+        const z = centre(zoom)
+        const full = 1.6 * Math.max(pin.offsetWidth / hole.offsetWidth, pin.offsetHeight / hole.offsetHeight)
+        const pan = Math.min(1, fly * 1.6)
+        const vars = {
+          '--fly': fly,
+          '--stay': Math.max(0, 1 - fly * 3),
+          '--zoom': Math.pow(full, fly),
+          '--ox': `${h.x - z.x + zoom.offsetWidth / 2}px`,
+          '--oy': `${h.y - z.y + zoom.offsetHeight / 2}px`,
+          '--fx': `${(pin.offsetWidth / 2 - h.x) * pan}px`,
+          '--fy': `${(pin.offsetHeight / 2 - h.y) * pan}px`,
+        }
+        for (const [name, value] of Object.entries(vars)) el.style.setProperty(name, String(value))
+      }
       if (rise < 1) setTarget(Math.min(count - 1, Math.floor(rise * count)))
       else if (last < 1 && !still.matches) setTarget(count - 1)
       last = rise
@@ -126,7 +158,7 @@ export default function HeroRunway() {
     <section
       ref={section}
       data-settled={settled}
-      className="group relative h-[calc(320svh-4.5rem)] bg-ink text-white motion-reduce:h-auto"
+      className="group relative -mb-[30svh] h-[calc(420svh-4.5rem)] bg-ink text-white motion-reduce:mb-0 motion-reduce:h-auto"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -138,19 +170,23 @@ export default function HeroRunway() {
       <div aria-hidden className="depth absolute -inset-8 bg-[radial-gradient(ellipse_at_0%_55%,#8a3a1a,#453027_35%,#161316_75%)] [--depth:-24px]" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_bottom,transparent,#161316)]" />
       {/* magazine cover: the headline sits behind the model, everything else in front */}
-      <div className="relative mx-auto h-full max-w-7xl overflow-hidden motion-reduce:h-[640px] lg:max-h-[720px] [container-type:inline-size]">
+      <div className="stage relative mx-auto h-full max-w-7xl overflow-hidden motion-reduce:h-[640px] lg:max-h-[720px] [container-type:inline-size]">
         {/* a lit floor and soft shadow, so he stands in a space; the legs fade out over it */}
-        <div aria-hidden className="depth pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[28%] [--depth:8px]">
+        <div aria-hidden className="leaves depth pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[28%] [--depth:8px]">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_42%_at_50%_55%,rgb(255_109_41/0.28),transparent_100%)]" />
           <div className="absolute bottom-[14%] left-1/2 h-[22%] w-[75cqw] -translate-x-1/2 rounded-[50%] bg-black/70 blur-xl sm:w-[26cqw]" />
         </div>
 
         <h1>
-          <span className="display absolute inset-x-0 top-20 z-0 block whitespace-nowrap text-center text-[25cqw] leading-none text-orange [translate:0_calc((1-var(--rise,0))*10svh)] sm:[translate:0_calc((1-var(--rise,0))*24svh)] [scale:calc(1.08-var(--rise,0)*0.08)] will-change-transform motion-reduce:[translate:none] motion-reduce:[scale:none] sm:top-4">
+          <span className="zoom display absolute inset-x-0 top-20 z-0 block whitespace-nowrap text-center text-[25cqw] leading-none text-orange [translate:0_calc((1-var(--rise,0))*10svh)] sm:[translate:0_calc((1-var(--rise,0))*24svh)] [scale:calc(1.08-var(--rise,0)*0.08)] motion-reduce:[translate:none] motion-reduce:[scale:none] sm:top-4">
             <span className="sr-only">Try it on</span>
             <span aria-hidden className="depth block [--depth:-10px] [perspective:900px]">
               {Array.from('Try it on', (letter, i) => (
-                <span key={i} className="hero-letter" style={{ '--i': i } as CSSProperties}>{letter === ' ' ? '\u00a0' : letter}</span>
+                <span key={i} className="hero-letter relative" style={{ '--i': i } as CSSProperties}>
+                  {letter === ' ' ? '\u00a0' : letter}
+                  {/* the inside of the "O": the way through to the next section */}
+                  {i === 7 && <span className="portal" />}
+                </span>
               ))}
             </span>
           </span>{' '}
@@ -168,6 +204,7 @@ export default function HeroRunway() {
           </span>
         </h1>
 
+        <div className="leaves absolute inset-0 z-10">
         {items.map((item, i) => (
           <img
             key={item.file}
@@ -178,9 +215,12 @@ export default function HeroRunway() {
             style={{ maxWidth: 'none' }}
           />
         ))}
+        </div>
 
         {/* a line of light that follows each outfit change down the model */}
-        <span key={index} aria-hidden className="look-line depth [--depth:16px] pointer-events-none absolute left-1/2 z-[12] h-0.5 w-[70cqw] -translate-x-1/2 sm:w-[24cqw]" />
+        <div className="leaves pointer-events-none absolute inset-0 z-[12]">
+          <span key={index} aria-hidden className="look-line depth [--depth:16px] pointer-events-none absolute left-1/2 z-[12] h-0.5 w-[70cqw] -translate-x-1/2 sm:w-[24cqw]" />
+        </div>
 
         <div className={`${extras} absolute inset-x-6 bottom-6 z-20 flex flex-col items-center gap-3 lg:bottom-8 lg:left-auto lg:right-8 lg:w-[28%] lg:items-end lg:text-right`}>
           <p className="max-w-xs text-balance text-center text-sm text-white [text-shadow:0_2px_8px_rgb(0_0_0/0.9)] lg:text-right lg:text-base">A virtual try-on widget for online clothing shops.</p>

@@ -130,6 +130,14 @@ body {
   .tilt:hover::after { opacity: 1; }
 }
 
+/* flying through the "O" of the hero headline */
+.portal { position: absolute; left: 39.9%; top: 20.9%; width: 17.7%; height: 56.3%; border-radius: 30% / 10%; background: var(--color-ink); opacity: 0; }
+section[data-flying='true'] .portal { opacity: calc(var(--fly) * 2.5); }
+section[data-flying='true'] .stage { overflow: visible; }
+section[data-flying='true'] .zoom { transform: translate(var(--fx), var(--fy)) scale(var(--zoom)); transform-origin: var(--ox) var(--oy); }
+section[data-flying='true'] .zoom .depth { transform: none; }
+section[data-flying='true'] .leaves { opacity: var(--stay) !important; pointer-events: none; transition: none; }
+
 /* try-on waiting state */
 .scan {
   background: linear-gradient(to bottom, transparent, rgb(255 109 41 / 0.45), transparent);
