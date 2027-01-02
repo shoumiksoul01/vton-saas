@@ -110,6 +110,10 @@ body {
   .hero-letter { transform: none; opacity: 1; }
 }
 
+/* hero layers shift by different amounts with the mouse or phone tilt, which reads as depth */
+.depth { transform: translate3d(calc(var(--mx, 0) * var(--depth)), calc(var(--my, 0) * var(--depth) * 0.5), 0); }
+@media (prefers-reduced-motion: reduce) { .depth { transform: none; } }
+
 /* try-on waiting state */
 .scan {
   background: linear-gradient(to bottom, transparent, rgb(255 109 41 / 0.45), transparent);

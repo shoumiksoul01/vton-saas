@@ -69,6 +69,45 @@ export default function HeroRunway() {
     return () => clearTimeout(timer)
   }, [index, target])
 
+  // depth: ease --mx and --my (-1 to 1) toward the mouse, or the phone's tilt where no permission is needed
+  useEffect(() => {
+    const el = section.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const now = { x: 0, y: 0 }
+    const to = { x: 0, y: 0 }
+    const clamp = (v: number) => Math.min(1, Math.max(-1, v))
+    let frame = 0
+
+    const step = () => {
+      now.x += (to.x - now.x) * 0.08
+      now.y += (to.y - now.y) * 0.08
+      el.style.setProperty('--mx', now.x.toFixed(3))
+      el.style.setProperty('--my', now.y.toFixed(3))
+      frame = Math.abs(to.x - now.x) + Math.abs(to.y - now.y) > 0.002 ? requestAnimationFrame(step) : 0
+    }
+    const aim = (x: number, y: number) => {
+      to.x = clamp(x)
+      to.y = clamp(y)
+      frame ||= requestAnimationFrame(step)
+    }
+    const mouse = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') aim((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1)
+    }
+    // iPhones only share tilt after a permission prompt, so they are left still
+    const tilts = typeof DeviceOrientationEvent !== 'undefined' && !('requestPermission' in DeviceOrientationEvent)
+    const tilt = (e: DeviceOrientationEvent) => {
+      if (e.gamma !== null && e.beta !== null) aim(e.gamma / 25, (e.beta - 45) / 25)
+    }
+
+    window.addEventListener('pointermove', mouse, { passive: true })
+    if (tilts) window.addEventListener('deviceorientation', tilt)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('pointermove', mouse)
+      window.removeEventListener('deviceorientation', tilt)
+    }
+  }, [])
+
   useEffect(() => {
     if (!settled || paused || walking || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = setTimeout(() => {
@@ -94,13 +133,16 @@ export default function HeroRunway() {
       onBlur={() => setPaused(false)}
     >
       {/* pinned below the nav while the tall section scrolls past */}
-      <div className="sticky top-[4.5rem] h-[calc(100svh-4.5rem)] min-h-[560px] overflow-clip bg-[linear-gradient(to_bottom,transparent_calc(100%-10rem),#161316),radial-gradient(ellipse_at_0%_55%,#8a3a1a,#453027_35%,#161316_75%)] motion-reduce:static motion-reduce:h-auto motion-reduce:min-h-0">
+      <div className="sticky top-[4.5rem] h-[calc(100svh-4.5rem)] min-h-[560px] overflow-clip bg-ink motion-reduce:static motion-reduce:h-auto motion-reduce:min-h-0">
+      {/* warm glow on its own layer so it can drift behind everything */}
+      <div aria-hidden className="depth absolute -inset-8 bg-[radial-gradient(ellipse_at_0%_55%,#8a3a1a,#453027_35%,#161316_75%)] [--depth:-24px]" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_bottom,transparent,#161316)]" />
       {/* magazine cover: the headline sits behind the model, everything else in front */}
       <div className="relative mx-auto h-full max-w-7xl overflow-hidden motion-reduce:h-[640px] lg:max-h-[720px] [container-type:inline-size]">
         <h1>
           <span className="display absolute inset-x-0 top-20 z-0 block whitespace-nowrap text-center text-[25cqw] leading-none text-orange [translate:0_calc((1-var(--rise,0))*10svh)] sm:[translate:0_calc((1-var(--rise,0))*24svh)] [scale:calc(1.08-var(--rise,0)*0.08)] will-change-transform motion-reduce:[translate:none] motion-reduce:[scale:none] sm:top-4">
             <span className="sr-only">Try it on</span>
-            <span aria-hidden className="[perspective:900px]">
+            <span aria-hidden className="depth block [--depth:-10px] [perspective:900px]">
               {Array.from('Try it on', (letter, i) => (
                 <span key={i} className="hero-letter" style={{ '--i': i } as CSSProperties}>{letter === ' ' ? '\u00a0' : letter}</span>
               ))}
@@ -126,13 +168,13 @@ export default function HeroRunway() {
             src={item.look}
             alt={i === index ? `Model wearing the ${item.name}` : ''}
             aria-hidden={i !== index}
-            className={`absolute bottom-0 left-1/2 h-[88%] origin-bottom -translate-x-1/2 translate-y-[calc((1-var(--rise,0))*4svh)] [scale:calc(0.92+var(--rise,0)*0.08)] will-change-transform sm:translate-y-[calc((1-var(--rise,0))*8svh)] motion-reduce:translate-y-0 motion-reduce:[scale:none] fade-legs object-contain object-bottom drop-shadow-2xl transition-opacity duration-0 motion-reduce:transition-none sm:h-[92%] ${i === index ? 'look-in z-[11] opacity-100' : 'z-10 opacity-0 delay-[450ms]'}`}
+            className={`depth [--depth:16px] absolute bottom-0 left-1/2 h-[88%] origin-bottom -translate-x-1/2 translate-y-[calc((1-var(--rise,0))*4svh)] [scale:calc(0.92+var(--rise,0)*0.08)] will-change-transform sm:translate-y-[calc((1-var(--rise,0))*8svh)] motion-reduce:translate-y-0 motion-reduce:[scale:none] fade-legs object-contain object-bottom drop-shadow-2xl transition-opacity duration-0 motion-reduce:transition-none sm:h-[92%] ${i === index ? 'look-in z-[11] opacity-100' : 'z-10 opacity-0 delay-[450ms]'}`}
             style={{ maxWidth: 'none' }}
           />
         ))}
 
         {/* a line of light that follows each outfit change down the model */}
-        <span key={index} aria-hidden className="look-line pointer-events-none absolute left-1/2 z-[12] h-0.5 w-[70cqw] -translate-x-1/2 sm:w-[24cqw]" />
+        <span key={index} aria-hidden className="look-line depth [--depth:16px] pointer-events-none absolute left-1/2 z-[12] h-0.5 w-[70cqw] -translate-x-1/2 sm:w-[24cqw]" />
 
         <div className={`${extras} absolute inset-x-6 bottom-6 z-20 flex flex-col items-center gap-3 lg:bottom-8 lg:left-auto lg:right-8 lg:w-[28%] lg:items-end lg:text-right`}>
           <p className="max-w-xs text-balance text-center text-sm text-white [text-shadow:0_2px_8px_rgb(0_0_0/0.9)] lg:text-right lg:text-base">A virtual try-on widget for online clothing shops.</p>
