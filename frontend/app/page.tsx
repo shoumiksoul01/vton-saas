@@ -5,6 +5,7 @@ import Pricing from './Pricing'
 import BeforeAfter from './BeforeAfter'
 import Footer from './Footer'
 import Nav from './Nav'
+import Ribbon from './Ribbon'
 import Faq from './Faq'
 import WidgetPreview from './WidgetPreview'
 
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-ink text-white">
       <Nav />
+      <Ribbon />
 
       <HeroRunway />
 
