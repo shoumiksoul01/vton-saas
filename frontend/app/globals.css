@@ -132,11 +132,23 @@ body {
 
 /* flying through the "O" of the hero headline */
 .portal { position: absolute; left: 39.9%; top: 20.9%; width: 17.7%; height: 56.3%; border-radius: 30% / 10%; background: var(--color-ink); opacity: 0; }
-section[data-flying='true'] .portal { opacity: calc(var(--fly) * 2.5); }
+section[data-flying='true'] .portal { opacity: calc(var(--fly) * 4); }
+.tunnel { opacity: 0; visibility: hidden; }
+section[data-flying='true'] .tunnel { opacity: var(--tunnel); visibility: visible; }
+.ring { position: absolute; left: 50%; top: 50%; width: 38vmin; height: 64vmin; margin: -32vmin 0 0 -19vmin; border: 2.5vmin solid var(--color-orange); border-radius: 19vmin; opacity: 0; box-shadow: 0 0 4vmin rgb(255 109 41 / 0.35), inset 0 0 4vmin rgb(255 109 41 / 0.35); }
+.ring:nth-child(even) { border-color: #8a3a1a; }
 section[data-flying='true'] .stage { overflow: visible; }
 section[data-flying='true'] .zoom { transform: translate(var(--fx), var(--fy)) scale(var(--zoom)); transform-origin: var(--ox) var(--oy); }
 section[data-flying='true'] .zoom .depth { transform: none; }
 section[data-flying='true'] .leaves { opacity: var(--stay) !important; pointer-events: none; transition: none; }
+
+/* the next section comes forward out of the dark, continuing the flight */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .arrive { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+  }
+}
+@keyframes arrive { from { opacity: 0; scale: 0.5; } }
 
 /* try-on waiting state */
 .scan {

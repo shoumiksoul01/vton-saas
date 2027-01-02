@@ -13,6 +13,7 @@ const items: { name: string; file: string; look: string }[] = [
 
 const SETTLE_AT = 0.58 // share of the scroll story after which the normal hero takes over
 const FLY_AT = 0.68 // from here the camera flies through the "O"
+const RINGS = 6 // "O" shaped hoops in the tunnel behind the headline
 const HOLD = 450 // ms each look stays up, so a fast flick still shows every change
 
 // controls stay hidden (and unfocusable) until the headline has risen into place
@@ -33,6 +34,7 @@ export default function HeroRunway() {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
     let last = 1 // previous rise, so landing is noticed once
+    let fly = -1 // eased flight progress; -1 until first drawn
 
     const update = () => {
       frame = 0
@@ -45,7 +47,10 @@ export default function HeroRunway() {
       el.style.setProperty('--rise', String(rise * (2 - rise)))
       setSettled(rise === 1)
 
-      const fly = still.matches ? 0 : Math.max(0, (p - FLY_AT) / (1 - FLY_AT))
+      // glide toward where the scroll is, so touch and wheel steps don't show as jumps
+      const aim = still.matches ? 0 : Math.max(0, (p - FLY_AT) / (1 - FLY_AT))
+      fly = fly < 0 || Math.abs(aim - fly) < 0.001 ? aim : fly + (aim - fly) * 0.12
+      if (fly !== aim) schedule()
       el.dataset.flying = String(fly > 0)
       const zoom = el.querySelector<HTMLElement>('.zoom')
       const hole = el.querySelector<HTMLElement>('.portal')
@@ -63,11 +68,25 @@ export default function HeroRunway() {
         const h = centre(hole)
         const z = centre(zoom)
         const full = 1.6 * Math.max(pin.offsetWidth / hole.offsetWidth, pin.offsetHeight / hole.offsetHeight)
-        const pan = Math.min(1, fly * 1.6)
+        const near = Math.min(1, fly / 0.65) // share of the approach to the "O"
+        const smooth = near * near * (3 - 2 * near)
+        const pan = Math.min(1, smooth * 1.5)
+
+        // past the "O": hoops rush at the camera, sized by true perspective (1 / distance)
+        const travel = Math.max(0, (fly - 0.48) / 0.52) * (RINGS + 1)
+        const sway = parseFloat(el.style.getPropertyValue('--mx')) || 0
+        el.querySelectorAll<HTMLElement>('.ring').forEach((ring, i) => {
+          const far = i + 1 - travel
+          const size = 1 / Math.max(far, 0.12)
+          const bend = Math.sin(i * 0.7 + fly * 5) * 60 - sway * 50
+          ring.style.transform = `translate(${bend * (1 - Math.min(1, size))}px, 0) rotate(${(i - travel) * 5}deg) scale(${size})`
+          ring.style.opacity = String(Math.min(1, size * 2.5) * Math.min(1, Math.max(0, (far - 0.12) * 4)))
+        })
         const vars = {
           '--fly': fly,
           '--stay': Math.max(0, 1 - fly * 3),
-          '--zoom': Math.pow(full, fly),
+          '--tunnel': Math.min(1, Math.max(0, (fly - 0.5) / 0.15)),
+          '--zoom': Math.pow(full, smooth),
           '--ox': `${h.x - z.x + zoom.offsetWidth / 2}px`,
           '--oy': `${h.y - z.y + zoom.offsetHeight / 2}px`,
           '--fx': `${(pin.offsetWidth / 2 - h.x) * pan}px`,
@@ -203,6 +222,10 @@ export default function HeroRunway() {
             </span>
           </span>
         </h1>
+
+        <div aria-hidden className="tunnel pointer-events-none absolute inset-0 z-[15]">
+          {Array.from({ length: RINGS }, (_, i) => <span key={i} className="ring" />)}
+        </div>
 
         <div className="leaves absolute inset-0 z-10">
         {items.map((item, i) => (
