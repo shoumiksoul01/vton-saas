@@ -1,4 +1,7 @@
+'use client'
+
 import Link from 'next/link'
+import { tilt } from '@/lib/tilt'
 
 const plans = [
   {
@@ -34,7 +37,7 @@ export default function Pricing() {
 
         <div className="relative -mt-[9vw] grid gap-4 md:-mt-20 md:grid-cols-2">
           {plans.map((plan) => (
-            <div key={plan.name} className="flex flex-col rounded-3xl border border-white/20 bg-white/5 p-8 shadow-xl shadow-black/40 backdrop-blur-lg">
+            <div key={plan.name} {...tilt} className="tilt flex flex-col rounded-3xl border border-white/20 bg-white/5 p-8 shadow-xl shadow-black/40 backdrop-blur-lg">
               <h3 className="font-semibold text-white">{plan.name} plan</h3>
               <p className="mt-3 text-5xl font-bold tracking-tight text-white">
                 {plan.price}

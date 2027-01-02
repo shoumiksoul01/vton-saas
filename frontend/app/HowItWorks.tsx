@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
+import { tilt } from '@/lib/tilt'
 
 const card = 'w-full max-w-xs glass rounded-2xl p-6'
 const line = 'h-9 rounded-lg border border-white/15 px-3 text-sm leading-9 text-white'
@@ -108,7 +109,7 @@ export default function HowItWorks() {
               <p className="text-base font-semibold text-orange">How it works, step {i + 1}</p>
               <h3 className="display mt-3 text-4xl leading-tight text-white sm:text-6xl">{step.title}</h3>
               <p className="mt-4 max-w-md text-lg leading-relaxed text-silver sm:text-xl">{step.text}</p>
-              <div className={`${panel} ${tones[i]} mt-6 max-w-md lg:hidden`}>{step.visual}</div>
+              <div {...tilt} className={`tilt ${panel} ${tones[i]} mt-6 max-w-md lg:hidden`}>{step.visual}</div>
             </li>
           ))}
         </ol>
@@ -117,8 +118,10 @@ export default function HowItWorks() {
           <div className="sticky top-[20vh] flex h-[60vh] items-center">
             <div className="relative mx-auto aspect-square w-full max-w-[60vh]">
               {steps.map((step, i) => (
-                <div key={step.title} aria-hidden={i !== active} className={`${panel} ${tones[i]} absolute inset-0 transition-all duration-700 ease-out motion-reduce:transition-none ${i === active ? 'opacity-100' : 'translate-y-4 opacity-0'}`}>
-                  {step.visual}
+                <div key={step.title} aria-hidden={i !== active} className={`absolute inset-0 transition-all duration-700 ease-out motion-reduce:transition-none ${i === active ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}>
+                  <div {...tilt} className={`tilt ${panel} ${tones[i]} h-full`}>
+                    {step.visual}
+                  </div>
                 </div>
               ))}
             </div>
