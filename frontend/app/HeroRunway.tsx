@@ -139,6 +139,12 @@ export default function HeroRunway() {
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_bottom,transparent,#161316)]" />
       {/* magazine cover: the headline sits behind the model, everything else in front */}
       <div className="relative mx-auto h-full max-w-7xl overflow-hidden motion-reduce:h-[640px] lg:max-h-[720px] [container-type:inline-size]">
+        {/* a lit floor and soft shadow, so he stands in a space; the legs fade out over it */}
+        <div aria-hidden className="depth pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[28%] [--depth:8px]">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_42%_at_50%_55%,rgb(255_109_41/0.28),transparent_100%)]" />
+          <div className="absolute bottom-[14%] left-1/2 h-[22%] w-[75cqw] -translate-x-1/2 rounded-[50%] bg-black/70 blur-xl sm:w-[26cqw]" />
+        </div>
+
         <h1>
           <span className="display absolute inset-x-0 top-20 z-0 block whitespace-nowrap text-center text-[25cqw] leading-none text-orange [translate:0_calc((1-var(--rise,0))*10svh)] sm:[translate:0_calc((1-var(--rise,0))*24svh)] [scale:calc(1.08-var(--rise,0)*0.08)] will-change-transform motion-reduce:[translate:none] motion-reduce:[scale:none] sm:top-4">
             <span className="sr-only">Try it on</span>
