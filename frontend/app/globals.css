@@ -89,6 +89,27 @@ body {
   mask-image: linear-gradient(to bottom, #000 78%, transparent 99%);
 }
 
+/* hero headline: letters tip up out of the dark one after another as you scroll */
+.hero-letter {
+  --p: clamp(0, var(--rise, 0) * 1.7 - var(--i) * 0.08, 1);
+  display: inline-block;
+  transform-origin: 50% 100%;
+  transform: translateY(calc((1 - var(--p)) * 0.22em)) rotateX(calc((1 - var(--p)) * 60deg));
+  opacity: calc(0.35 + var(--p) * 0.65);
+}
+
+/* a new outfit is drawn on from the collar down, led by a line of light */
+.look-line { opacity: 0; background: linear-gradient(to right, transparent, var(--color-orange), #fff, var(--color-orange), transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .look-in { animation: look-in 0.45s linear; }
+  .look-line { animation: look-line 0.45s linear; }
+}
+@keyframes look-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes look-line { from { top: 12%; opacity: 1; } 85% { opacity: 1; } to { top: 100%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-letter { transform: none; opacity: 1; }
+}
+
 /* try-on waiting state */
 .scan {
   background: linear-gradient(to bottom, transparent, rgb(255 109 41 / 0.45), transparent);

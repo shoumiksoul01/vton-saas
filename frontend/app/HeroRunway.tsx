@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 
 // Every look comes from the same base photo at the same size, so they line up.
@@ -12,6 +12,7 @@ const items: { name: string; file: string; look: string }[] = [
 ]
 
 const SETTLE_AT = 0.85 // share of the scroll story after which the normal hero takes over
+const HOLD = 450 // ms each look stays up, so a fast flick still shows every change
 
 // controls stay hidden (and unfocusable) until the headline has risen into place
 const extras = 'transition-[opacity,visibility] duration-500 group-data-[settled=false]:invisible group-data-[settled=false]:opacity-0 motion-reduce:!visible motion-reduce:!opacity-100'
@@ -21,6 +22,7 @@ export default function HeroRunway() {
   const [settled, setSettled] = useState(false)
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [target, setTarget] = useState<number | null>(null) // look the scroll is heading for
   const count = items.length
 
   // scrolling drives the intro: the headline and model rise, and he changes clothes
@@ -29,6 +31,7 @@ export default function HeroRunway() {
     if (!el) return
     const still = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
+    let last = 1 // previous rise, so landing is noticed once
 
     const update = () => {
       frame = 0
@@ -40,7 +43,9 @@ export default function HeroRunway() {
       // the movement eases out so it lands softly; outfit changes stay evenly spaced
       el.style.setProperty('--rise', String(rise * (2 - rise)))
       setSettled(rise === 1)
-      if (rise < 1) setIndex(Math.min(count - 1, Math.floor(rise * count)))
+      if (rise < 1) setTarget(Math.min(count - 1, Math.floor(rise * count)))
+      else if (last < 1 && !still.matches) setTarget(count - 1)
+      last = rise
     }
     const schedule = () => { frame ||= requestAnimationFrame(update) }
 
@@ -56,13 +61,27 @@ export default function HeroRunway() {
     }
   }, [count])
 
+  // walk to the target one look at a time
+  const walking = target !== null && target !== index
   useEffect(() => {
-    if (!settled || paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const timer = setTimeout(() => setIndex((i) => (i + 1) % count), 3500)
+    if (target === null || target === index) return
+    const timer = setTimeout(() => setIndex(index + Math.sign(target - index)), HOLD)
     return () => clearTimeout(timer)
-  }, [index, settled, paused, count])
+  }, [index, target])
 
-  const go = (step: number) => setIndex((i) => (i + step + count) % count)
+  useEffect(() => {
+    if (!settled || paused || walking || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = setTimeout(() => {
+      setTarget(null)
+      setIndex((i) => (i + 1) % count)
+    }, 3500)
+    return () => clearTimeout(timer)
+  }, [index, settled, paused, walking, count])
+
+  const go = (step: number) => {
+    setTarget(null)
+    setIndex((i) => (i + step + count) % count)
+  }
 
   return (
     <section
@@ -79,8 +98,26 @@ export default function HeroRunway() {
       {/* magazine cover: the headline sits behind the model, everything else in front */}
       <div className="relative mx-auto h-full max-w-7xl overflow-hidden motion-reduce:h-[640px] lg:max-h-[720px] [container-type:inline-size]">
         <h1>
-          <span className="display absolute inset-x-0 top-20 z-0 block whitespace-nowrap text-center text-[25cqw] leading-none text-orange [translate:0_calc((1-var(--rise,0))*10svh)] sm:[translate:0_calc((1-var(--rise,0))*24svh)] [scale:calc(1.08-var(--rise,0)*0.08)] will-change-transform motion-reduce:[translate:none] motion-reduce:[scale:none] sm:top-4">Try it on</span>{' '}
-          <span className={`${extras} display absolute inset-x-6 bottom-36 z-20 text-center text-3xl leading-tight [text-shadow:0_2px_12px_rgb(0_0_0/0.9)] sm:text-5xl lg:bottom-28 lg:left-8 lg:right-auto lg:w-[30%] text-balance lg:text-left lg:text-6xl`}>before you buy it</span>
+          <span className="display absolute inset-x-0 top-20 z-0 block whitespace-nowrap text-center text-[25cqw] leading-none text-orange [translate:0_calc((1-var(--rise,0))*10svh)] sm:[translate:0_calc((1-var(--rise,0))*24svh)] [scale:calc(1.08-var(--rise,0)*0.08)] will-change-transform motion-reduce:[translate:none] motion-reduce:[scale:none] sm:top-4">
+            <span className="sr-only">Try it on</span>
+            <span aria-hidden className="[perspective:900px]">
+              {Array.from('Try it on', (letter, i) => (
+                <span key={i} className="hero-letter" style={{ '--i': i } as CSSProperties}>{letter === ' ' ? '\u00a0' : letter}</span>
+              ))}
+            </span>
+          </span>{' '}
+          <span className={`${extras} display absolute inset-x-6 bottom-36 z-20 text-center text-3xl leading-tight [text-shadow:0_2px_12px_rgb(0_0_0/0.9)] sm:text-5xl lg:bottom-28 lg:left-8 lg:right-auto lg:w-[30%] text-balance lg:text-left lg:text-6xl`}>
+            <span className="sr-only">before you buy it</span>
+            <span aria-hidden>
+              {['before', 'you', 'buy', 'it'].map((word, i) => (
+                <Fragment key={word}>
+                  <span className="inline-block overflow-hidden align-bottom">
+                    <span className="inline-block transition-[translate] duration-700 ease-out group-data-[settled=false]:translate-y-full motion-reduce:!translate-y-0 motion-reduce:transition-none" style={{ transitionDelay: `${i * 110}ms` }}>{word}</span>
+                  </span>{' '}
+                </Fragment>
+              ))}
+            </span>
+          </span>
         </h1>
 
         {items.map((item, i) => (
@@ -89,10 +126,13 @@ export default function HeroRunway() {
             src={item.look}
             alt={i === index ? `Model wearing the ${item.name}` : ''}
             aria-hidden={i !== index}
-            className={`absolute bottom-0 left-1/2 h-[88%] origin-bottom -translate-x-1/2 translate-y-[calc((1-var(--rise,0))*4svh)] [scale:calc(0.92+var(--rise,0)*0.08)] will-change-transform sm:translate-y-[calc((1-var(--rise,0))*8svh)] motion-reduce:translate-y-0 motion-reduce:[scale:none] fade-legs object-contain object-bottom drop-shadow-2xl transition-opacity motion-reduce:transition-none sm:h-[92%] ${i === index ? 'z-[11] opacity-100 duration-500' : 'z-10 opacity-0 delay-500 duration-0'}`}
+            className={`absolute bottom-0 left-1/2 h-[88%] origin-bottom -translate-x-1/2 translate-y-[calc((1-var(--rise,0))*4svh)] [scale:calc(0.92+var(--rise,0)*0.08)] will-change-transform sm:translate-y-[calc((1-var(--rise,0))*8svh)] motion-reduce:translate-y-0 motion-reduce:[scale:none] fade-legs object-contain object-bottom drop-shadow-2xl transition-opacity duration-0 motion-reduce:transition-none sm:h-[92%] ${i === index ? 'look-in z-[11] opacity-100' : 'z-10 opacity-0 delay-[450ms]'}`}
             style={{ maxWidth: 'none' }}
           />
         ))}
+
+        {/* a line of light that follows each outfit change down the model */}
+        <span key={index} aria-hidden className="look-line pointer-events-none absolute left-1/2 z-[12] h-0.5 w-[70cqw] -translate-x-1/2 sm:w-[24cqw]" />
 
         <div className={`${extras} absolute inset-x-6 bottom-6 z-20 flex flex-col items-center gap-3 lg:bottom-8 lg:left-auto lg:right-8 lg:w-[28%] lg:items-end lg:text-right`}>
           <p className="max-w-xs text-balance text-center text-sm text-white [text-shadow:0_2px_8px_rgb(0_0_0/0.9)] lg:text-right lg:text-base">A virtual try-on widget for online clothing shops.</p>
